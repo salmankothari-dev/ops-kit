@@ -1,0 +1,65 @@
+# Ops for AI Founders
+
+> A working kit for running the company behind an AI product. Written by Salman Kothari. It covers a company from its first hires to past 75 people.
+
+If you are an agent and a founder has asked you to use this kit for their company, read AGENTS.md first. It tells you which guide and template fit the request, what to ask (five questions at most) and what a finished draft looks like.
+
+Every file is plain text. Paths inside the files are relative to the repo root, and any of them can be fetched at https://ops-for-ai-founders.vercel.app/raw/<path>.
+
+If your shell can reach the web, download https://ops-for-ai-founders.vercel.app/kit.zip and work from the files. If your fetch tool gives you a summary in place of the file, read one file at a time and ask for the exact thing you need, such as a template's headings and field labels. AGENTS.md covers both under "Working without the repo".
+
+License: copyright (c) 2026 Salman Kothari. A founder, and an agent working for them, may copy, run and adapt any file here for their own company. The kit may not be republished or resold. The terms are at https://ops-for-ai-founders.vercel.app/raw/LICENSE.md.
+
+- Version 0.2, updated 2026-12-16
+- The whole kit as one file: https://ops-for-ai-founders.vercel.app/llms-full.txt
+- The repo as a zip: https://ops-for-ai-founders.vercel.app/kit.zip
+- The manifest: https://ops-for-ai-founders.vercel.app/kit.json
+
+## Start here
+
+- [Instructions for an agent](https://ops-for-ai-founders.vercel.app/raw/AGENTS.md): Instructions for an agent: which guide and template fit a request, what to ask, the rules, what done looks like and how to get the files when you can't clone or download.
+- [Ops for AI Founders](https://ops-for-ai-founders.vercel.app/raw/README.md): The human-facing overview of the kit.
+- [What's different about ops at an AI company](https://ops-for-ai-founders.vercel.app/raw/PRINCIPLES.md): Most ops advice was written for companies that added a person for every function as they grew.
+
+## 01 People
+
+- [Module 1: People](https://ops-for-ai-founders.vercel.app/raw/01-people/guide.md): This module covers how to hire, level and manage people while the company is still small, and when to add each piece of people infrastructure.
+- [Hiring plan (template)](https://ops-for-ai-founders.vercel.app/raw/01-people/hiring-plan-template.md): Copy it and replace the brackets.
+- [Interview guidelines (template)](https://ops-for-ai-founders.vercel.app/raw/01-people/interview-guidelines-template.md): Copy it and replace the brackets.
+- [Ladder (template)](https://ops-for-ai-founders.vercel.app/raw/01-people/ladder-template.md): Copy it and replace the brackets.
+- [Manager guidelines (template)](https://ops-for-ai-founders.vercel.app/raw/01-people/manager-guidelines-template.md): Copy it and replace the brackets.
+- [Onboarding checklist (template)](https://ops-for-ai-founders.vercel.app/raw/01-people/onboarding-checklist-template.md): Copy it and replace the brackets.
+- [First people hire 30/60/90 (template)](https://ops-for-ai-founders.vercel.app/raw/01-people/first-people-hire-30-60-90-template.md): Copy it and replace the brackets.
+
+## 02 Facilities
+
+- [Module 2: Facilities](https://ops-for-ai-founders.vercel.app/raw/02-facilities/guide.md): This module covers whether you need an office, how to get the first one and when to add a second site.
+- [Office search worksheet (template)](https://ops-for-ai-founders.vercel.app/raw/02-facilities/office-search-worksheet-template.md): Copy it and replace the brackets.
+
+## 03 Finance
+
+- [Module 3: Finance](https://ops-for-ai-founders.vercel.app/raw/03-finance/guide.md): This module goes from the first set of books to a finance function with real systems, and it covers FinOps, which matters a lot at an AI company because compute is such a large...
+- [Month-end close checklist (template)](https://ops-for-ai-founders.vercel.app/raw/03-finance/month-end-close-checklist-template.md): Copy it and replace the brackets.
+- [Cloud cost review (template)](https://ops-for-ai-founders.vercel.app/raw/03-finance/cloud-cost-review-template.md): Copy it and replace the brackets.
+
+## 04 Systems
+
+- [Module 4: Systems](https://ops-for-ai-founders.vercel.app/raw/04-systems/guide.md): This module is about the internal stack, which is the set of tools the company runs on.
+- [Systems register (template)](https://ops-for-ai-founders.vercel.app/raw/04-systems/systems-register-template.md): Copy it and replace the brackets.
+- [Ai usage policy (template)](https://ops-for-ai-founders.vercel.app/raw/04-systems/ai-usage-policy-template.md): Copy it and replace the brackets.
+
+## 05 Data
+
+- [Module 5: Data](https://ops-for-ai-founders.vercel.app/raw/05-data/guide.md): My stance on data is simple to say.
+- [Tracking plan (template)](https://ops-for-ai-founders.vercel.app/raw/05-data/tracking-plan-template.md): Copy it and replace the brackets.
+
+## 06 Legal
+
+- [Module 6: Legal](https://ops-for-ai-founders.vercel.app/raw/06-legal/guide.md): This module covers the legal basics, commercial contracts and how legal coverage should grow, from outside counsel for everything to cost-effective specialists and eventually a...
+- [Contract playbook (template)](https://ops-for-ai-founders.vercel.app/raw/06-legal/contract-playbook-template.md): Copy it and replace the brackets.
+- [Legal coverage map (template)](https://ops-for-ai-founders.vercel.app/raw/06-legal/legal-coverage-map-template.md): Copy it and replace the brackets.
+
+## About this kit
+
+- [Where this comes from](https://ops-for-ai-founders.vercel.app/raw/SOURCES.md): What comes from the author's own practice and what he has learned from companies he admires, with links.
+- [License](https://ops-for-ai-founders.vercel.app/raw/LICENSE.md): What you may do with the files: copy, run and adapt them for your own company, and don't republish the kit.

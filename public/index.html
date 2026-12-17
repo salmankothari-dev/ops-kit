@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Ops for AI Founders</title>
+<meta name="claude:search" content="Salman Kothari's working kit for running the company behind an AI product: people and hiring, leveling, management, offices, finance and FinOps, the internal AI-native stack, data infrastructure and legal. Guides and copyable templates, by company size. First pass, v0.2.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap" rel="stylesheet">
+<!--
+  Design notes. Four companies were the reference, and this borrows ideas from each without copying any of them.
+  Vercel: Geist for everything you read, a visible hairline grid that frames the reading column, high contrast,
+          a true-black dark theme, Cmd-K search.
+  Mux: a monospace face on buttons, labels and eyebrows, a putty paper canvas with black ink, square corners,
+       links that turn orange on hover.
+  Anthropic: warm paper, slate ink, a serif for titles and headings, generous spacing, one accent used sparingly.
+  Nous Research: short category labels above headings and slash-separated paths.
+  Each face has one job: serif for titles and headings, sans for text, mono for labels, buttons and code.
+  Reading text has three sizes only: the lead (the first paragraph under a page title), body, and footnote.
+  A heading is never smaller than the text under it.
+  No logos, wordmarks or proprietary typefaces from any of them are used.
+-->
+<script>document.documentElement.className += " js";</script>
+<style>
+:root {
+  /* Layout: a fixed contents rail, then one reading column framed by full-height hairlines, like a sheet on a grid.
+     Type, one job per face: Newsreader for titles and headings, Geist for everything you read,
+     JetBrains Mono for small labels, buttons and code. A face never does another face's job. */
+  --paper: #f6f5ef;
+  --panel: #fcfbf8;
+  --ink: #141413;
+  --muted: #66655f;
+  --rule: #d9d7cc;
+  --accent: #dd4f0c;
+  --serif: "Newsreader", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+  --sans: "Geist", system-ui, -apple-system, "Segoe UI", "Helvetica Neue", sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --rail: 18.5rem;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #0a0a0a; --panel: #111111; --ink: #ededed; --muted: #a0a0a0; --rule: #2a2a2a; --accent: #ff6b2c;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #0a0a0a; --panel: #111111; --ink: #ededed; --muted: #a0a0a0; --rule: #2a2a2a; --accent: #ff6b2c;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 400 1rem/1.7 var(--sans); -webkit-font-smoothing: antialiased; }
+a { color: inherit; text-decoration: underline; text-decoration-color: var(--rule); text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
+a:hover { color: var(--accent); text-decoration-color: currentColor; }
+button, input { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+::selection { background: var(--ink); color: var(--paper); }
+
+/* The three roles. Every rule below uses one of these and sets nothing else about the face. */
+.label, .kind, .btn, .num, article th, .search kbd {
+  font-family: var(--mono); font-size: 0.6875rem; line-height: 1.4; font-weight: 500;
+  letter-spacing: 0.06em; text-transform: uppercase;
+}
+.brand-name, article h1, article h2, article h3, .module .name, .turn .to, .topbar > span {
+  font-family: var(--serif); font-weight: 500; letter-spacing: -0.012em;
+}
+.label { color: var(--muted); }
+
+/* Rail */
+.rail {
+  position: fixed; inset: 0 auto 0 0; width: var(--rail); z-index: 20;
+  display: flex; flex-direction: column; background: var(--paper); border-right: 1px solid var(--rule);
+}
+.brand { padding: 1.5rem 1.35rem 1.1rem; border-bottom: 1px solid var(--rule); }
+.brand a { display: block; text-decoration: none; color: inherit; }
+.brand-name { font-size: 1.25rem; line-height: 1.2; text-wrap: balance; }
+.brand .label { display: block; margin-top: 0.55rem; }
+.search { position: relative; border-bottom: 1px solid var(--rule); }
+.search input { width: 100%; padding: 0.8rem 3.8rem 0.8rem 1.35rem; border: 0; background: transparent; font-size: 0.875rem; }
+.search input::placeholder { color: var(--muted); }
+.search input:focus { outline: none; background: var(--panel); }
+.search kbd {
+  position: absolute; right: 1.35rem; top: 50%; transform: translateY(-50%); pointer-events: none;
+  line-height: 1; color: var(--muted); border: 1px solid var(--rule); padding: 0.25rem 0.35rem; letter-spacing: 0.02em;
+}
+.contents { flex: 1; overflow-y: auto; padding-bottom: 1rem; }
+.contents details { border-bottom: 1px solid var(--rule); }
+.contents summary {
+  list-style: none; cursor: pointer; padding: 0.7rem 1.35rem; display: flex; align-items: baseline; gap: 0.7rem;
+  font-size: 0.875rem; line-height: 1.3; font-weight: 500;
+}
+.contents summary::-webkit-details-marker { display: none; }
+.contents summary .num { color: var(--muted); min-width: 1.2rem; }
+.contents summary::after { content: "+"; margin-left: auto; color: var(--muted); font-weight: 400; }
+.contents details[open] summary::after { content: "\2212"; }
+.contents ul { list-style: none; margin: 0 0 0.7rem; padding: 0; }
+.contents li a {
+  display: flex; align-items: baseline; justify-content: space-between; gap: 0.6rem;
+  padding: 0.32rem 1.35rem 0.32rem 3.25rem; border-left: 2px solid transparent;
+  color: var(--muted); text-decoration: none; font-size: 0.875rem; line-height: 1.4;
+}
+.contents li a:hover { color: var(--ink); }
+.contents li a[aria-current="page"] { color: var(--ink); border-left-color: var(--accent); font-weight: 500; }
+.kind { flex: none; font-size: 0.625rem; line-height: 1; color: var(--muted); border: 1px solid var(--rule); padding: 0.2rem 0.3rem; }
+.results { list-style: none; margin: 0; padding: 0; }
+.results li a { display: block; padding: 0.7rem 1.35rem; border-bottom: 1px solid var(--rule); text-decoration: none; color: var(--ink); }
+.results li a:hover { background: var(--panel); color: var(--ink); }
+.results .name { font-weight: 500; font-size: 0.875rem; margin: 0.15rem 0; }
+.results .snippet { font-size: 0.875rem; color: var(--muted); line-height: 1.45; }
+.results mark { background: none; color: var(--accent); font-weight: 500; }
+.none { padding: 1rem 1.35rem; color: var(--muted); font-size: 0.875rem; }
+.rail-foot { border-top: 1px solid var(--rule); padding: 0.75rem 1.35rem; display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; }
+.btn { background: transparent; border: 1px solid var(--ink); border-radius: 0; padding: 0.5rem 0.8rem; cursor: pointer; line-height: 1; color: var(--ink); }
+.btn:hover { background: var(--ink); color: var(--paper); }
+.btn.quiet { border-color: var(--rule); color: var(--muted); padding: 0.35rem 0.55rem; }
+.btn.quiet:hover { background: transparent; border-color: var(--ink); color: var(--ink); }
+
+/* Reading column, framed by the grid */
+.topbar { display: none; }
+main { margin-left: var(--rail); padding: 0 clamp(1rem, 4vw, 4.5rem); }
+.column { position: relative; max-width: 50rem; margin: 0 auto; min-height: 100vh; border-inline: 1px solid var(--rule); }
+.pagehead {
+  position: relative; display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap;
+  padding: 1.05rem clamp(1.25rem, 4vw, 3rem); border-bottom: 1px solid var(--rule);
+}
+.pagehead::before, .pagehead::after { content: "+"; position: absolute; bottom: -0.56rem; font: 400 0.95rem/1 var(--mono); color: var(--muted); }
+.pagehead::before { left: -0.31rem; }
+.pagehead::after { right: -0.31rem; }
+.crumb { overflow-wrap: anywhere; }
+.crumb b { font-weight: 500; color: var(--ink); }
+.crumb .sep { color: var(--rule); margin: 0 0.45rem; }
+article { padding: 2.75rem clamp(1.25rem, 4vw, 3rem) 1rem; }
+article > * { max-width: 41rem; }
+article > .table-wrap, article > pre, article > .modules { max-width: none; }
+
+article h1 { font-size: clamp(2.1rem, 4.2vw, 2.875rem); line-height: 1.06; letter-spacing: -0.022em; margin: 0 0 1.75rem; text-wrap: balance; }
+article h2 { font-size: 1.625rem; line-height: 1.2; margin: 3rem 0 0.8rem; text-wrap: balance; }
+article h3 { font-size: 1.25rem; line-height: 1.3; margin: 2rem 0 0.4rem; }
+article p, article ul, article ol { margin: 0 0 1.05rem; }
+article ul, article ol { padding-left: 1.25rem; }
+article li { margin-bottom: 0.45rem; }
+article li::marker { color: var(--muted); }
+article strong { font-weight: 600; }
+
+/* The reading scale. On a guide, the first paragraph under the title is the lead, one step up in the body face.
+   Templates, examples and skills open with a line of details, so they start at body size.
+   Everything after it is body size. A page can end with a rule and a footnote, one step down and muted. */
+article[data-kind="guide"] h1 + p { font-size: 1.1875rem; line-height: 1.55; letter-spacing: -0.008em; margin-bottom: 1.4rem; }
+article hr { border: 0; border-top: 1px solid var(--rule); margin: 3rem 0 1rem; max-width: none; }
+article hr + p:last-child { font-size: 0.8125rem; line-height: 1.5; color: var(--muted); }
+.agent-note { font-size: 0.8125rem; line-height: 1.5; color: var(--muted); }
+.js .agent-note { display: none; }
+
+article blockquote { margin: 0 0 1.2rem; padding: 0.1rem 0 0.1rem 1.1rem; border-left: 2px solid var(--ink); color: var(--muted); }
+article blockquote p:last-child { margin-bottom: 0; }
+article blockquote strong { color: var(--ink); }
+article code { font: 400 0.875em var(--mono); background: color-mix(in srgb, var(--ink) 7%, transparent); padding: 0.12em 0.3em; }
+article a code { background: none; padding: 0; }
+article pre { position: relative; margin: 0 0 1.3rem; padding: 1rem 1.15rem; overflow-x: auto; background: var(--panel); border: 1px solid var(--rule); font: 400 0.75rem/1.65 var(--mono); }
+article pre code { background: none; padding: 0; font-size: inherit; }
+.copy-code { position: absolute; top: 0.5rem; right: 0.5rem; background: var(--panel); }
+
+.table-wrap { overflow-x: auto; margin: 0 0 1.6rem; border-top: 1px solid var(--ink); border-bottom: 1px solid var(--rule); }
+article table { border-collapse: collapse; width: 100%; font-size: 0.875rem; line-height: 1.5; }
+article th, article td { text-align: left; vertical-align: top; padding: 0.65rem 1rem 0.65rem 0; border-bottom: 1px solid var(--rule); }
+article th { color: var(--muted); white-space: nowrap; }
+article thead th:empty { padding: 0; border: 0; }
+article tr:last-child td { border-bottom: 0; }
+article td:first-child { min-width: 7.5rem; }
+article td { font-variant-numeric: tabular-nums; }
+article li.task { list-style: none; margin-left: -1.25rem; }
+article input[type="checkbox"] { appearance: none; width: 0.9rem; height: 0.9rem; margin: 0 0.5rem 0 0; vertical-align: -0.1em; border: 1px solid var(--ink); background: transparent; cursor: pointer; }
+article input[type="checkbox"]:checked { background: var(--accent); border-color: var(--accent); }
+.skill-when { padding: 0.1rem 0 0.1rem 1.1rem; border-left: 2px solid var(--accent); color: var(--muted); font-size: 0.875rem; }
+
+/* Module index on the first page: cells on the grid. */
+.modules { display: grid; grid-template-columns: repeat(2, 1fr); margin: 0 0 2rem; border-top: 1px solid var(--ink); border-left: 1px solid var(--rule); }
+.module { display: flex; flex-direction: column; gap: 0.35rem; padding: 1.1rem 1.2rem 1.2rem; text-decoration: none; border-right: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
+.module:hover { background: var(--panel); color: var(--ink); }
+.module:hover .name { color: var(--accent); }
+.module .num { color: var(--muted); line-height: 1; }
+.module .name { font-size: 1.25rem; line-height: 1.2; margin-top: 0.3rem; }
+.module .q { font-size: 0.875rem; line-height: 1.5; }
+.module .get { font-size: 0.875rem; line-height: 1.5; color: var(--muted); margin-top: auto; padding-top: 0.4rem; }
+
+.turn { display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid var(--rule); margin-top: 3.5rem; }
+.turn a { display: block; padding: 1.2rem clamp(1.25rem, 4vw, 3rem) 1.6rem; text-decoration: none; }
+.turn a:hover { background: var(--panel); }
+.turn .label { display: block; margin-bottom: 0.3rem; }
+.turn .next { grid-column: 2; text-align: right; border-left: 1px solid var(--rule); }
+.turn .to { font-size: 1.25rem; line-height: 1.25; }
+.load-note { color: var(--muted); }
+
+/* The chooser on the Early or scaling page. */
+.btn.solid { background: var(--ink); color: var(--paper); }
+.btn.solid:hover { background: var(--accent); border-color: var(--accent); color: #fff; }
+.chooser { border: 1px solid var(--rule); background: var(--panel); padding: 1.25rem; margin: 1.25rem 0 2rem; }
+.chooser .questions { list-style: none; counter-reset: q; padding: 0; margin: 0 0 1.25rem; }
+.chooser .questions li { counter-increment: q; display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 0.6rem 0; margin: 0; border-bottom: 1px solid var(--rule); font-size: 0.9375rem; line-height: 1.45; }
+.chooser .questions li > span:first-child::before { content: counter(q) ". "; color: var(--muted); }
+.chooser .yn { display: flex; gap: 0.35rem; flex: none; }
+.chooser .picks { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0.5rem 0 1.25rem; }
+.chooser .btn.quiet { color: var(--ink); }
+.chooser .btn[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+.chooser .result { border-top: 1px solid var(--ink); padding-top: 1rem; }
+.chooser .result .hint { color: var(--muted); font-size: 0.875rem; margin: 0; }
+.chooser .result h3 { margin: 0.3rem 0 0.5rem; }
+.chooser .result p { margin: 0 0 0.6rem; }
+.chooser .result .go { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.9rem; }
+.chooser .result .go a { border: 1px solid var(--ink); padding: 0.55rem 0.8rem; text-decoration: none; font-family: var(--mono); font-size: 0.6875rem; letter-spacing: 0.06em; text-transform: uppercase; line-height: 1; }
+.chooser .result .go a:first-child { background: var(--ink); color: var(--paper); }
+.chooser .result .go a:hover { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+
+@media (max-width: 880px) {
+  .topbar { display: flex; align-items: center; justify-content: space-between; gap: 1rem; position: sticky; top: 0; z-index: 10; padding: 0.7rem 1rem; background: var(--paper); border-bottom: 1px solid var(--rule); }
+  .topbar > span { font-size: 1.25rem; line-height: 1.2; }
+  .rail { transform: translateX(-100%); transition: transform 0.16s ease; width: min(20rem, 88vw); }
+  body.rail-open .rail { transform: none; box-shadow: 0 0 0 100vmax rgb(0 0 0 / 0.35); }
+  main { margin-left: 0; padding: 0; }
+  .column { border-inline: 0; }
+  .pagehead::before, .pagehead::after { display: none; }
+  article { padding-top: 2rem; }
+  article table { min-width: 34rem; }
+  .modules { grid-template-columns: 1fr; }
+  .chooser .questions li { flex-direction: column; align-items: flex-start; gap: 0.45rem; }
+  .turn { grid-template-columns: 1fr; }
+  .turn .next { grid-column: 1; text-align: left; border-left: 0; border-top: 1px solid var(--rule); }
+}
+@media (prefers-reduced-motion: reduce) { .rail { transition: none; } }
+@media print {
+  .rail, .topbar, .pagehead .btn, .turn, .copy-code { display: none !important; }
+  main { margin: 0; padding: 0; }
+  .column { border: 0; }
+  body { background: #fff; }
+}
+</style>
+</head>
+<body>
+<div class="topbar">
+  <span>Ops for AI Founders</span>
+  <button class="btn quiet" id="menu" aria-controls="rail" aria-expanded="false">Contents</button>
+</div>
+
+<aside class="rail" id="rail">
+  <div class="brand">
+    <a href="#start">
+      <div class="brand-name">Ops for AI Founders</div>
+      <span class="label">Running the company</span>
+    </a>
+  </div>
+  <div class="search">
+    <input id="search" type="search" placeholder="Search the kit" aria-label="Search the kit" autocomplete="off">
+    <kbd id="search-key">Ctrl K</kbd>
+  </div>
+  <nav class="contents" id="contents" aria-label="Contents"></nav>
+  <div class="rail-foot">
+    <span class="label">Salman Kothari</span>
+    <button class="btn quiet" id="theme" aria-label="Switch between light and dark">Dark</button>
+  </div>
+</aside>
+
+<main>
+  <div class="column">
+    <div class="pagehead">
+      <div class="crumb label" id="crumb"></div>
+      <button class="btn" id="copy-page">Copy as markdown</button>
+    </div>
+    <article id="article" data-kind="guide"><h1 id="h-ops-for-ai-founders">Ops for AI Founders</h1>
+<p>A working kit for running the company behind an AI product. It covers people, facilities, finance, systems, data and legal, and it's written for a founder who'd like ops to stay small for as long as it can. It's the companion to <a href="https://gtm-for-ai-founders.vercel.app" target="_blank" rel="noopener">GTM for AI Founders</a>.</p>
+<p>The questions I get on this side are as consistent as the GTM ones. When do I need levels, and how many? How do I hire well without a recruiting team? Do we need an office, and how do I get one? Who does the books? What should the internal stack look like if we're choosing it today? What should we be tracking? When do I stop using outside counsel for everything?</p>
+<p>This is how I'd answer those today. Most of it comes down to three things. Keep the team small, and let tools and agents do the work that doesn't set you apart. Use outside specialists until the volume is steady enough to justify a hire. And write the smallest version of each thing down early (titles, a short ladder, a close checklist, a contract playbook), because it's much harder to add structure after people have filled in the gaps themselves.</p>
+<p>Written by Salman Kothari. I'm an Exec-in-Residence at Accel, and before that I was President &amp; COO at Mux, where I ran the business side from Series A to Series D.</p>
+<h2 id="h-start-with-your-size">Start with your size</h2>
+<p>On the GTM side the stage is about product-market fit. Here it's mostly about headcount, because that's what breaks ops.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th></th>
+<th>Early</th>
+<th>Growing</th>
+<th>Scaling</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Roughly</td>
+<td>Under 20 people</td>
+<td>20 to 75</td>
+<td>Past 75</td>
+</tr>
+<tr>
+<td>Who runs ops</td>
+<td>The founders, with outside help</td>
+<td>A first people, finance or ops hire</td>
+<td>Functions with leaders</td>
+</tr>
+<tr>
+<td>What to write down</td>
+<td>Titles, an offer process, where the money is</td>
+<td>A short ladder, a monthly close, a contract playbook</td>
+<td>Reviews, planning cycles, a systems roadmap</td>
+</tr>
+<tr>
+<td>What can wait</td>
+<td>Almost everything else</td>
+<td>A CFO, a GC, a data team</td>
+<td>Not much</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="h-point-your-agent-at-it">Point your agent at it</h2>
+<p>You can hand this kit to an agent along with what you're trying to get done (a hiring plan for next quarter, a close checklist, a contract playbook). It will ask you five questions at most, and then write a draft for your company into a <code>work/</code> folder. <a href="#agent-instructions">Instructions for an agent</a> is the file it reads first.</p>
+<h2 id="h-modules">Modules</h2>
+<div class="modules"><a class="module" href="#people-guide"><span class="num">01</span><span class="name">People</span><span class="q">How do we hire, level and manage people without building a big HR function?</span><span class="get">Hiring plan, interview guidelines, a short ladder, manager guidelines, onboarding checklist, a 30/60/90 for the first people hire</span></a><a class="module" href="#facilities-guide"><span class="num">02</span><span class="name">Facilities</span><span class="q">Do we need an office, how do we get one and when do we add a second?</span><span class="get">Office search worksheet</span></a><a class="module" href="#finance-guide"><span class="num">03</span><span class="name">Finance</span><span class="q">Who does the books, and how does finance grow into systems and FinOps?</span><span class="get">Month-end close checklist, cloud cost review</span></a><a class="module" href="#systems-guide"><span class="num">04</span><span class="name">Systems</span><span class="q">What should the internal stack look like if we're choosing it now?</span><span class="get">Systems register, AI usage policy</span></a><a class="module" href="#data-guide"><span class="num">05</span><span class="name">Data</span><span class="q">What should we track from the start, and when do we analyze it?</span><span class="get">Tracking plan and metric definitions</span></a><a class="module" href="#legal-guide"><span class="num">06</span><span class="name">Legal</span><span class="q">Which legal basics matter, and how do we get from outside counsel to a GC?</span><span class="get">Contract playbook, legal coverage map</span></a></div>
+<h2 id="h-a-few-things-i-believe-that-show-up-everywhere">A few things I believe that show up everywhere</h2>
+<ul>
+<li>Before you hire for an ops job, see whether a tool or an agent can do it.</li>
+<li>Use a specialist by the hour or the month until the work is steady, and then hire.</li>
+<li>Track everything, and analyze when you have a reason to.</li>
+<li>Write the one-page version early. It's easier to grow a short ladder than to retrofit one.</li>
+<li>Put an end date on anything that can drag on, which here means searches, leases, vendor contracts and policies you said were temporary.</li>
+</ul>
+<p>Read <a href="#principles">what's different about ops at an AI company</a> first if you'd like the thinking behind the modules.</p>
+<hr>
+<p>First pass, December 2026.</p></article>
+    <nav class="turn" id="turn" aria-label="Previous and next page"></nav>
+  </div>
+</main>
+
+
+<script>
+(function () {
+  "use strict";
+  var data = null, order = [], current = null, pendingAnchor = null;
+  var article = document.getElementById("article");
+  var contents = document.getElementById("contents");
+  var crumb = document.getElementById("crumb");
+  var turn = document.getElementById("turn");
+  var search = document.getElementById("search");
+  var copyPage = document.getElementById("copy-page");
+  var themeButton = document.getElementById("theme");
+  var root = document.documentElement;
+
+  function el(tag, attrs, text) {
+    var node = document.createElement(tag);
+    for (var key in attrs || {}) node.setAttribute(key, attrs[key]);
+    if (text != null) node.textContent = text;
+    return node;
+  }
+
+  // A section label is "02 Pricing" for a numbered module and plain text otherwise.
+  function splitLabel(label) {
+    var match = /^(\d\d) (.*)$/.exec(label);
+    return match ? { num: match[1], name: match[2] } : { num: "", name: label };
+  }
+
+  function copyText(text, button, label) {
+    function done() {
+      button.textContent = "Copied";
+      setTimeout(function () { button.textContent = label; }, 1400);
+    }
+    function fallback() {
+      var area = el("textarea");
+      area.value = text;
+      area.style.position = "fixed"; area.style.opacity = "0";
+      document.body.appendChild(area); area.select();
+      try { document.execCommand("copy"); done(); } catch (error) { button.textContent = "Select and copy"; }
+      document.body.removeChild(area);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, fallback);
+    } else { fallback(); }
+  }
+
+  function buildContents() {
+    contents.textContent = "";
+    data.sections.forEach(function (section) {
+      var parts = splitLabel(section.label);
+      var details = el("details");
+      var summary = el("summary");
+      summary.appendChild(el("span", { class: "num" }, parts.num));
+      summary.appendChild(el("span", {}, parts.name));
+      details.appendChild(summary);
+      var list = el("ul");
+      section.pages.forEach(function (slug) {
+        var page = data.pages[slug];
+        var link = el("a", { href: "#" + slug, "data-slug": slug });
+        link.appendChild(el("span", {}, page.label));
+        if (page.kind !== "guide") link.appendChild(el("span", { class: "kind" }, page.kind));
+        var item = el("li"); item.appendChild(link); list.appendChild(item);
+      });
+      details.appendChild(list);
+      contents.appendChild(details);
+    });
+  }
+
+  function markCurrent(slug) {
+    contents.querySelectorAll("a[data-slug]").forEach(function (link) {
+      var on = link.getAttribute("data-slug") === slug;
+      if (on) { link.setAttribute("aria-current", "page"); link.closest("details").open = true; }
+      else link.removeAttribute("aria-current");
+    });
+    var first = contents.querySelector("details");
+    if (first) first.open = true;
+  }
+
+  function show(slug) {
+    var page = data.pages[slug];
+    current = page;
+    article.innerHTML = page.html;
+    article.setAttribute("data-kind", page.kind);
+    var cleanTitle = page.title.replace(/\[|\]/g, "");
+    document.title = cleanTitle === "Ops for AI Founders" ? cleanTitle : cleanTitle + " · Ops for AI Founders";
+
+    var parts = splitLabel(page.section);
+    crumb.textContent = "";
+    crumb.appendChild(el("b", {}, (parts.num ? parts.num + " " : "") + parts.name));
+    crumb.appendChild(el("span", { class: "sep" }, "/"));
+    crumb.appendChild(document.createTextNode(page.path.split("/").pop()));
+    copyPage.textContent = page.kind === "tool" ? "Copy file" : "Copy as markdown";
+
+    article.querySelectorAll("pre").forEach(function (pre) {
+      if (pre.classList.contains("source")) return;
+      var button = el("button", { class: "btn quiet copy-code", type: "button" }, "Copy");
+      button.addEventListener("click", function () {
+        copyText(pre.querySelector("code").textContent, button, "Copy");
+      });
+      pre.appendChild(button);
+    });
+
+    var index = order.indexOf(slug);
+    turn.textContent = "";
+    [[index - 1, "Previous", "prev"], [index + 1, "Next", "next"]].forEach(function (entry) {
+      var other = data.pages[order[entry[0]]];
+      if (!other) return;
+      var link = el("a", { href: "#" + other.slug, class: entry[2] });
+      link.appendChild(el("span", { class: "label" }, entry[1]));
+      link.appendChild(el("span", { class: "to" }, other.label));
+      turn.appendChild(link);
+    });
+
+    if (!search.value) markCurrent(slug);
+    document.body.classList.remove("rail-open");
+    var target = pendingAnchor && document.getElementById(pendingAnchor);
+    pendingAnchor = null;
+    if (target) target.scrollIntoView();
+    else window.scrollTo(0, 0);
+  }
+
+  function route() {
+    var slug = decodeURIComponent(location.hash.replace(/^#/, ""));
+    if (!data.pages[slug]) slug = "start";
+    show(slug);
+  }
+
+  function escapeHtml(text) {
+    return text.replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; });
+  }
+
+  function runSearch() {
+    var query = search.value.trim().toLowerCase();
+    if (query.length < 2) { buildContents(); if (current) markCurrent(current.slug); return; }
+    var hits = [];
+    var pinned = [];
+    (data.search || []).forEach(function (pin) {
+      var match = pin.terms.some(function (term) {
+        return query.indexOf(term) !== -1 || (query.length >= 3 && term.indexOf(query) === 0);
+      });
+      if (match) pin.pages.forEach(function (slug) { if (pinned.indexOf(slug) === -1) pinned.push(slug); });
+    });
+    var kindWeight = { guide: 0, template: 1, example: 2, skill: 3, tool: 6 };
+    order.forEach(function (slug) {
+      var page = data.pages[slug];
+      var inTitle = (page.label + " " + page.title).toLowerCase().indexOf(query) !== -1;
+      var at = page.text.toLowerCase().indexOf(query);
+      var pin = pinned.indexOf(slug);
+      if (!inTitle && at === -1 && pin === -1) return;
+      var score = pin !== -1 ? pin - 100 : (inTitle ? 0 : 10) + (kindWeight[page.kind] || 0) + (/\.json$/.test(page.path) ? 6 : 0);
+      hits.push({ page: page, at: at, score: score });
+    });
+    hits.sort(function (a, b) { return a.score - b.score; });
+    contents.textContent = "";
+    if (!hits.length) { contents.appendChild(el("p", { class: "none" }, "Nothing matches that.")); return; }
+    var list = el("ul", { class: "results" });
+    hits.slice(0, 14).forEach(function (hit) {
+      var link = el("a", { href: "#" + hit.page.slug });
+      link.appendChild(el("div", { class: "label" }, hit.page.section));
+      link.appendChild(el("div", { class: "name" }, hit.page.label));
+      if (hit.at !== -1) {
+        var start = Math.max(0, hit.at - 45);
+        var raw = hit.page.text.slice(start, hit.at + query.length + 75);
+        var offset = hit.at - start;
+        var snippet = el("div", { class: "snippet" });
+        snippet.innerHTML = (start ? "… " : "") + escapeHtml(raw.slice(0, offset)) + "<mark>" +
+          escapeHtml(raw.slice(offset, offset + query.length)) + "</mark>" +
+          escapeHtml(raw.slice(offset + query.length)) + " …";
+        link.appendChild(snippet);
+      }
+      var item = el("li"); item.appendChild(link); list.appendChild(item);
+    });
+    contents.appendChild(list);
+  }
+
+  function setTheme(mode) {
+    root.setAttribute("data-theme", mode);
+    themeButton.textContent = mode === "dark" ? "Light" : "Dark";
+    try { localStorage.setItem("kit-theme", mode); } catch (error) { /* storage is optional */ }
+  }
+
+  function start(loaded) {
+    data = loaded;
+    data.sections.forEach(function (section) { order = order.concat(section.pages); });
+    var scratch = document.createElement("div");
+    order.forEach(function (slug) {
+      scratch.innerHTML = data.pages[slug].html;
+      data.pages[slug].text = scratch.textContent.replace(/\s+/g, " ");
+    });
+    buildContents();
+    route();
+    window.addEventListener("hashchange", route);
+  }
+
+  document.addEventListener("click", function (event) {
+    var link = event.target.closest && event.target.closest("a[href^='#']");
+    if (!link || !data) return;
+    var slug = link.getAttribute("href").slice(1);
+    var anchor = link.getAttribute("data-anchor");
+    if (anchor && current && slug === current.slug) {
+      event.preventDefault();
+      var target = document.getElementById(anchor);
+      if (target) target.scrollIntoView();
+      return;
+    }
+    pendingAnchor = anchor || null;
+    if (current && slug === current.slug) { event.preventDefault(); window.scrollTo(0, 0); }
+  });
+  var stageAnswers = {}, pickedDecision = null;
+  function renderChoice(box) {
+    var config = JSON.parse(box.getAttribute("data-chooser"));
+    var result = box.querySelector(".result");
+    var answered = Object.keys(stageAnswers).length;
+    if (answered < 5 || !pickedDecision) {
+      result.innerHTML = '<p class="hint">' + (answered < 5 ? (5 - answered) + " of the five questions left" : "Now pick the decision in front of you") + ".</p>";
+      return;
+    }
+    var yes = 0; Object.keys(stageAnswers).forEach(function (key) { yes += stageAnswers[key]; });
+    var stage = yes >= 4 ? "scaling" : (yes <= 1 ? "early" : "mixed");
+    var decision = config.decisions.filter(function (item) { return item.id === pickedDecision; })[0];
+    var as = stage === "mixed" ? decision.mixed_as : stage;
+    var lead = stage === "mixed"
+      ? "Your answers are mixed (" + yes + " of 5), and for this decision I'd treat you as " + as + ". "
+      : "You're " + stage + " (" + yes + " of 5). ";
+    var example = decision.example[as] || decision.example.early || decision.example.scaling;
+    var links = '<a href="#' + decision.guide.slug + '">Open the guide</a>';
+    if (decision.template) links += '<a href="#' + decision.template.slug + '">Fill in: ' + escapeHtml(decision.template.label) + "</a>";
+    if (example) links += '<a href="#' + example.slug + '">See a finished one</a>';
+    result.innerHTML = '<span class="label">Start with</span><h3>' + escapeHtml(decision.module) + "</h3><p>" +
+      escapeHtml(lead + decision.why[as]) + '</p><div class="go">' + links + "</div>";
+  }
+  article.addEventListener("click", function (event) {
+    var scroll = event.target.closest("[data-scroll]");
+    if (scroll) {
+      var target = document.getElementById(scroll.getAttribute("data-scroll"));
+      if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
+      return;
+    }
+    var button = event.target.closest(".chooser button");
+    if (!button) return;
+    var box = button.closest(".chooser");
+    if (button.hasAttribute("data-q")) {
+      stageAnswers[button.getAttribute("data-q")] = Number(button.getAttribute("data-a"));
+      button.parentNode.querySelectorAll("button").forEach(function (other) { other.setAttribute("aria-pressed", String(other === button)); });
+    } else if (button.hasAttribute("data-d")) {
+      pickedDecision = button.getAttribute("data-d");
+      box.querySelectorAll("[data-d]").forEach(function (other) { other.setAttribute("aria-pressed", String(other === button)); });
+    }
+    renderChoice(box);
+  });
+
+  copyPage.addEventListener("click", function () {
+    if (current) copyText(current.source, copyPage, current.kind === "tool" ? "Copy file" : "Copy as markdown");
+  });
+  search.addEventListener("input", runSearch);
+  document.addEventListener("keydown", function (event) {
+    var typing = document.activeElement === search;
+    if ((event.key === "k" || event.key === "K") && (event.metaKey || event.ctrlKey)) {
+      event.preventDefault(); document.body.classList.add("rail-open"); search.focus(); search.select();
+    } else if (event.key === "/" && !typing) {
+      event.preventDefault(); search.focus();
+    } else if (event.key === "Escape" && typing) {
+      search.value = ""; runSearch(); search.blur();
+    }
+  });
+  if (/Mac|iPhone|iPad/.test(navigator.platform || "")) document.getElementById("search-key").textContent = "⌘K";
+  document.getElementById("menu").addEventListener("click", function () {
+    var open = document.body.classList.toggle("rail-open");
+    this.setAttribute("aria-expanded", open ? "true" : "false");
+  });
+  themeButton.addEventListener("click", function () {
+    var dark = root.getAttribute("data-theme") === "dark" ||
+      (!root.getAttribute("data-theme") && window.matchMedia("(prefers-color-scheme: dark)").matches);
+    setTheme(dark ? "light" : "dark");
+  });
+  try {
+    var saved = localStorage.getItem("kit-theme");
+    if (saved === "dark" || saved === "light") setTheme(saved);
+    else if (window.matchMedia("(prefers-color-scheme: dark)").matches) themeButton.textContent = "Light";
+  } catch (error) { /* storage is optional */ }
+
+  var inline = document.getElementById("kit-data");
+  if (inline) {
+    start(JSON.parse(inline.textContent));
+  } else {
+    fetch("content.json").then(function (response) {
+      if (!response.ok) throw new Error(response.status);
+      return response.json();
+    }).then(start).catch(function () {
+      article.innerHTML = "<p class='load-note'>The kit's content file did not load. If you opened this page " +
+        "from a folder on your computer, build it with <code>python3 site/build.py --single-file</code> instead.</p>";
+    });
+  }
+})();
+</script>
+</body>
+</html>

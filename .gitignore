@@ -1,0 +1,6 @@
+work/
+*.local.md
+*.local.json
+__pycache__/
+site/dist/
+.DS_Store

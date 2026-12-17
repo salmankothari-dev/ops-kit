@@ -1,0 +1,94 @@
+{
+  "name": "Ops for AI Founders",
+  "version": "0.2",
+  "updated": "2026-12-16",
+  "author": "Salman Kothari",
+  "license": "LICENSE.md",
+  "site": "https://ops-for-ai-founders.vercel.app",
+  "raw_base": "https://ops-for-ai-founders.vercel.app/raw/",
+  "companion": "https://gtm-for-ai-founders.vercel.app",
+  "entry": "AGENTS.md",
+  "work_dir": "work/",
+  "sizes": {
+    "early": "Under 20 people",
+    "growing": "20 to 75 people",
+    "scaling": "Past 75 people"
+  },
+  "modules": [
+    {
+      "id": "1",
+      "title": "People",
+      "question": "How do we hire, level and manage people without building a big HR function?",
+      "folder": "01-people",
+      "guide": "01-people/guide.md",
+      "templates": [
+        "01-people/first-people-hire-30-60-90-template.md",
+        "01-people/hiring-plan-template.md",
+        "01-people/interview-guidelines-template.md",
+        "01-people/ladder-template.md",
+        "01-people/manager-guidelines-template.md",
+        "01-people/onboarding-checklist-template.md"
+      ]
+    },
+    {
+      "id": "2",
+      "title": "Facilities",
+      "question": "Do we need an office, how do we get one and when do we add a second?",
+      "folder": "02-facilities",
+      "guide": "02-facilities/guide.md",
+      "templates": [
+        "02-facilities/office-search-worksheet-template.md"
+      ]
+    },
+    {
+      "id": "3",
+      "title": "Finance",
+      "question": "Who does the books, and how does finance grow into systems and FinOps?",
+      "folder": "03-finance",
+      "guide": "03-finance/guide.md",
+      "templates": [
+        "03-finance/cloud-cost-review-template.md",
+        "03-finance/month-end-close-checklist-template.md"
+      ]
+    },
+    {
+      "id": "4",
+      "title": "Systems",
+      "question": "What should the internal stack look like if we're choosing it now?",
+      "folder": "04-systems",
+      "guide": "04-systems/guide.md",
+      "templates": [
+        "04-systems/ai-usage-policy-template.md",
+        "04-systems/systems-register-template.md"
+      ]
+    },
+    {
+      "id": "5",
+      "title": "Data",
+      "question": "What should we track from the start, and when do we analyze it?",
+      "folder": "05-data",
+      "guide": "05-data/guide.md",
+      "templates": [
+        "05-data/tracking-plan-template.md"
+      ]
+    },
+    {
+      "id": "6",
+      "title": "Legal",
+      "question": "Which legal basics matter, and how do we get from outside counsel to a GC?",
+      "folder": "06-legal",
+      "guide": "06-legal/guide.md",
+      "templates": [
+        "06-legal/contract-playbook-template.md",
+        "06-legal/legal-coverage-map-template.md"
+      ]
+    }
+  ],
+  "hosted": {
+    "llms_txt": "https://ops-for-ai-founders.vercel.app/llms.txt",
+    "llms_full_txt": "https://ops-for-ai-founders.vercel.app/llms-full.txt",
+    "manifest": "https://ops-for-ai-founders.vercel.app/kit.json",
+    "zip": "https://ops-for-ai-founders.vercel.app/kit.zip",
+    "agents_md": "https://ops-for-ai-founders.vercel.app/AGENTS.md"
+  }
+}
