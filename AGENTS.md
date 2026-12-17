@@ -44,7 +44,7 @@ If the request doesn't fit a row, read the guide for the closest module and say 
 
 ## Rules
 
-- Keep what you learn about the company in `work/company.md`, one fact per line, tagged with where it came from. The tags are `[founder]` for what they told you, `[internal]` for what you read in the company's own docs, `[export]` for numbers pulled from payroll, billing or the accounting system, `[public]` for the web, `[computed]` for what you calculated (show the calculation) and `[assumption]` for what you assumed.
+- Keep what you learn about the company in `work/company.md`, one fact per line, tagged with where it came from. The tags are `[founder]` for what they told you, `[internal]` for what you read in the company's own docs, `[export]` for numbers pulled from a system (payroll, billing, accounting or the cap table tool), `[public]` for the web, `[computed]` for what you calculated (show the calculation) and `[assumption]` for what you assumed.
 - Never invent facts about the company, its people, their pay, its vendors or its contracts. Where you don't know, write `[unknown: who would know]`. If nobody in that role exists yet, say so in the tag, for example `[unknown: an employment lawyer, once there is one]`. Write the tags exactly as shown, and put a calculation next to `[computed]`, outside the brackets.
 - Ask at most five questions in one message, and only ones whose answers would change what you write. Each numbered question is one topic the founder can answer in a sentence or two, and two closely related asks can share a question. One round is the limit for a run. After it, mark what's missing as `[unknown: who would know]`.
 - Before you recommend a hire, say what a tool, an agent or an outside specialist could do first.

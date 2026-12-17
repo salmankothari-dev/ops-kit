@@ -4,7 +4,7 @@ Most ops advice was written for companies that added a person for every function
 
 ### Small is the plan
 
-AI-native companies are staying smaller for longer, and you can see it in where the headcount goes. Emergence Capital found they put 11 points more of their headcount into engineering than the wider tech market, and less into sales, support and finance. The same report found that AI companies still produce less revenue per employee than their peers at every size, because most of them adopted the tools without redesigning the company around them. So I'd treat a small ops team as something you design for. The tools won't deliver it on their own. The links are in [sources](SOURCES.md#systems-and-how-ai-native-companies-run).
+AI-native companies are staying smaller for longer, and you can see it in where the headcount goes. Emergence Capital reports that they put 11 points more of their headcount into engineering than the wider tech market, and less into sales, support and finance. The same report found that AI companies still produce less revenue per employee than their peers at every size, because most of them adopted the tools without redesigning the company around them. So I'd treat a small ops team as something you design for. The tools won't deliver it on their own. The links are in [sources](SOURCES.md#systems-and-how-ai-native-companies-run).
 
 ### Give the undifferentiated work to tools and agents
 
@@ -24,7 +24,7 @@ After people, compute is usually the biggest cost, and it moves with usage. Fina
 
 ### Write the smallest version early
 
-A list of titles, a ladder with a handful of levels, a one-page close checklist, a contract playbook. Index Ventures' advice is to hold off on big-company process while you're under about 50 people, and I agree with that. A one-page version of each of these is a different thing, and it saves you from retrofitting structure later.
+A list of titles, a short ladder once you're past 30 people, a one-page close checklist, a contract playbook. Index Ventures' advice is to hold off on big-company process while you're under about 50 people, and I agree with that. A one-page version of each of these is a different thing, and it saves you from retrofitting structure later.
 
 ### The office is back
 

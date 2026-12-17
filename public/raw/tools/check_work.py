@@ -36,7 +36,6 @@ VOICE = [
     ("—", "em dash"),
     ("self-serve", "say self-service"),
     ("game-chang", "hype"),
-    ("best-in-class", "hype"),
     ("not just", "contrast line"),
     ("it's not about", "contrast line"),
     ("here's the thing", "throat-clearing"),

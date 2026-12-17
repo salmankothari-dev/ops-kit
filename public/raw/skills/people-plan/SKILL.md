@@ -38,7 +38,7 @@ Use what the founder has already given you. Ask only for what's missing from thi
 2. Pick the document from the table above. `examples/growing/hiring-plan.md` shows a finished hiring plan.
 3. For each planned role, write what was tried before deciding to hire (for example an agent for scheduling and first replies, or a contractor for a defined project). If the founder didn't say, mark it unknown and make it a question for the hiring manager. This records what was tried. It isn't a reason to argue with a hire the founder has already decided on.
 4. Fill in the template. Candidate names, pay and equity ranges come from the founder or stay unknown. Write the one-page-per-role section for the first role only, and say the others follow the same page.
-5. If a role or an offer would put the first employee in a state or a country, write the new state checklist or the new country worksheet for it from the `compliance-calendar` skill, and list the compliance calendar as next. If the company has a full-time contractor abroad, list the new country worksheet as next.
+5. If a role or an offer would put the first employee in a state or a country, write the new state checklist or the new country worksheet for it from the `compliance-calendar` skill, and list the compliance calendar as next. If the company has a contractor abroad, full time or part time, list the new country worksheet as next.
 6. Lead with a recommendation the founder could act on this week, then the assumptions, then the document, then open questions with who could answer each.
 
 ## Output

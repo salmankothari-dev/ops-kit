@@ -13,7 +13,7 @@ Read `work/company.md` if it exists and use what's there before asking for anyth
 
 Write the compliance calendar, plus one document for each thing the founder named (a state, a country, sales tax or a certification). If they named nothing specific, add the one with the nearest date or a deal waiting on it. List the others you could write. If another skill sent you here for a single checklist or worksheet, write that one and list the calendar as next.
 
-| If the company has | Also write | Read | Fill in |
+| Relevant when the company has | The document | Read | Fill in |
 |---|---|---|---|
 | Anything in this module | The compliance calendar | `07-compliance/ongoing-obligations.md` | `07-compliance/compliance-calendar-template.md` |
 | Customers in more than one state, or a question about sales tax | The sales tax tracker | `07-compliance/sales-tax.md` | `07-compliance/sales-tax-tracker-template.md` |
@@ -57,4 +57,4 @@ Use what the founder has already given you. Ask only for what's missing from thi
 - Don't give legal, tax or accounting conclusions. Say once that the accountant and counsel should confirm the draft.
 - Don't name advisors, auditors or providers beyond the examples in the guide, and don't quote their prices. The kit's own ranges can be repeated with the date they were checked.
 - If you can reach the web, you may add a state's or a country's specifics from its own government site or from the founder's provider, with the link and today's date. Don't add them from memory.
-- If the founder mentions a financing or diligence, use "Before a financing" in `07-compliance/ongoing-obligations.md` and say which of those items are open.
+- If the founder mentions a financing or diligence, use "Before a financing" in `07-compliance/ongoing-obligations.md` and say which of those items are open. If the 409A is within 90 days of expiring or offers are about to go out, list the `equity-plan` skill's 409A checklist as next.

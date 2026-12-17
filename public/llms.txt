@@ -10,7 +10,7 @@ If your shell can reach the web, download https://ops-for-ai-founders.vercel.app
 
 License: copyright (c) 2026 Salman Kothari. A founder, and an agent working for them, may copy, run and adapt any file here for their own company. The kit may not be republished or resold. The terms are at https://ops-for-ai-founders.vercel.app/raw/LICENSE.md.
 
-- Version 0.4, updated 2026-12-16
+- Version 0.4.1, updated 2026-12-16
 - The whole kit as one file: https://ops-for-ai-founders.vercel.app/llms-full.txt
 - The repo as a zip: https://ops-for-ai-founders.vercel.app/kit.zip
 - The manifest: https://ops-for-ai-founders.vercel.app/kit.json

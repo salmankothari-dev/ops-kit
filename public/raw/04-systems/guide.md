@@ -47,7 +47,7 @@ Ramp is a good public example of the end state. Its finance team uses agents for
 ## Security and compliance
 
 - SSO and multi-factor authentication on everything from the first hire.
-- Device management on every laptop.
+- Device management on every laptop once you're past 20 people, or earlier if a customer's security review asks for it.
 - Access removed the same day someone leaves, starting with the identity provider.
 - A vendor check before any new AI tool is approved, covering whether the vendor trains on your data, how long it keeps it and where it's processed.
 - SOC 2 when enterprise buyers start asking, which for most companies selling to businesses is early. A compliance automation tool shortens the work a lot, and [security certifications](../07-compliance/security-certifications.md) covers how to run it.

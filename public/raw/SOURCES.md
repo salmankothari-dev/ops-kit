@@ -70,6 +70,7 @@ Thresholds, dates and prices here were checked on December 16, 2026. They change
 - [Drata](https://drata.com/learn/soc-2/cost) and [Probo](https://www.probo.com/blog/2025-03-04-what-is-soc2-cost) on what SOC 2 costs a small company. The range on the page comes from their published numbers, and the timeline from [ComplyJet](https://www.complyjet.com/blog/soc-2-for-startups).
 - [Vanta](https://www.vanta.com/collection/iso-42001/who-needs-iso-42001) on ISO 42001 being voluntary and when buyers ask for it.
 - [Gibson Dunn](https://www.gibsondunn.com/eu-ai-act-omnibus-agreement-postponed-high-risk-deadlines-and-other-key-changes/) and the [AI Act Explorer](https://artificialintelligenceact.eu/ai-act-explorer/digital-omnibus/) on the EU's Digital Omnibus and the new dates for high-risk obligations.
+- [Chambers](https://chambers.com/practice-guides/guides/artificial-intelligence-2026/usa-colorado/trends-and-developments) on the court challenge to Colorado's law and the hold on enforcement.
 - Two trackers of US state AI laws, from [Arckadl](https://www.arckadl.com/insights/us-state-ai-laws-2026/) and [Dotwork](https://dotwork.com/ai-governance/us-state-laws), for what's in effect and what starts in 2027.
 - The [Delaware Division of Corporations](https://corp.delaware.gov/paytaxes/) and [DLA Piper](https://www.dlapiper.com/insights/publications/accelerate/formation/delaware-franchise-tax) on the March 1 filing and the two ways to calculate the franchise tax.
 - [FinCEN](https://fincen.gov/boi) on US-formed companies being exempt from beneficial ownership reporting.
@@ -82,13 +83,13 @@ Figures here were checked on December 16, 2026.
 - Carta's [founder's guide to the 409A](https://carta.com/learn/startups/equity-management/409a-valuation) for what the valuation is, the safe harbor, how long it holds and what a standalone one costs.
 - a16z's [16 things to know about the 409A valuation](https://a16z.com/16-things-to-know-about-the-409a-valuation/) for why to use an independent firm and why the auditor gets involved later.
 - [Eqvista](https://eqvista.com/409a-valuation-gap-industry-stage/) for the gap between common and preferred prices in its own valuation data. It's one provider's sample, so read it as an illustration.
-- Carta on [sizing an option pool](https://carta.com/learn/startups/equity-management/option-pool/) from the hiring plan, and its pool medians by stage as reported by [Equidam](https://www.equidam.com/option-pool-size/).
+- Carta on [sizing an option pool](https://carta.com/learn/startups/equity-management/option-pool/) from the hiring plan and on the roughly 20 months between a seed round and a Series A, and its pool medians by stage as reported by [Equidam](https://www.equidam.com/option-pool-size/).
 - Peter Walker at Carta on [pushing back on a 20% pool](https://carta.com/data/linkedin-seed-option-pool-push-back-20-percent/) at seed.
 - [BPM](https://www.bpm.com/insights/pulley-is-shutting-down/) on Pulley shutting down on December 8, 2026 and the migration to Carta.
 
 ## Where I land differently
 
 - On data, dbt's guide says to do the least you can get away with early and that a warehouse is too soon at 10 to 20 people. I'd hold back on analysis the same way, and I'd still capture and store everything from the start.
-- On the option pool, Carta's data says most seed pools sit at 10 to 12% and that founders should push back when an investor asks for 20%. I'd size it from the hiring plan and still err generous, because running out between rounds costs more than the extra dilution.
+- On the option pool, Carta's Peter Walker argues that 10 to 12% is enough at seed and that founders should push back when an investor asks for 20%. I'd size it from the hiring plan and still err generous, because running out between rounds costs more than the extra dilution.
 - On levels, a lot of seed and Series A companies publish a full ladder early. I'd keep it short and private until it's working.
 - On the first finance hire, the published advice splits between a controller and a strategic finance person. I'd choose based on whether the problem is trusting the numbers or using them.

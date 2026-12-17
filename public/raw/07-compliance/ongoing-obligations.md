@@ -59,6 +59,7 @@ Diligence asks for most of this list at once. These are the items I'd check a qu
 - Everyone who has written code or content for the company has signed an invention assignment, including contractors abroad ([Module 6](../06-legal/guide.md)).
 - Each person is employed the right way for where they work, with the state registrations to match ([hiring across states](hiring-across-states.md), [hiring across countries](hiring-across-countries.md)).
 - The security report, the penetration test and the privacy documents are current.
+- The cap table matches the signed documents, and there's one data room with the charter, the cap table, IP assignments and every signed contract ([Module 6](../06-legal/guide.md), [Module 8](../08-equity/guide.md)).
 
 ## How I'd run it
 

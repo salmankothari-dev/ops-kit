@@ -1,6 +1,6 @@
 {
   "name": "Ops for AI Founders",
-  "version": "0.4",
+  "version": "0.4.1",
   "updated": "2026-12-16",
   "author": "Salman Kothari",
   "license": "LICENSE.md",
@@ -183,6 +183,13 @@
     }
   ],
   "examples": {
-    "growing": "examples/growing/"
+    "growing": [
+      "examples/growing/README.md",
+      "examples/growing/company.md",
+      "examples/growing/compliance-calendar.md",
+      "examples/growing/hiring-plan.md",
+      "examples/growing/option-pool-budget.md",
+      "examples/growing/security-certification-plan.md"
+    ]
   }
 }

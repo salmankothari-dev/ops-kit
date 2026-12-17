@@ -42,8 +42,8 @@ I'd publish a short trust page that says what you're certified for, who your sub
 
 Regulation aimed at AI is separate from security certification, and buyers have started asking about both in the same questionnaire. This is where things stood in December 2026.
 
-- In the EU, the AI Act's obligations for general-purpose models have applied since August 2025. The high-risk obligations were pushed back to December 2, 2027 for stand-alone systems and August 2, 2028 for AI inside regulated products. The transparency duties weren't pushed back.
-- In the US there's no federal AI statute. Texas, California and Illinois have had AI laws in effect since January 1, 2026. Colorado's replacement law, New York's frontier-model law and California's rules on automated decisions start on January 1, 2027.
+- In the EU, the AI Act's obligations for general-purpose models have applied since August 2025. The high-risk obligations were pushed back to December 2, 2027 for stand-alone systems and August 2, 2028 for AI inside regulated products. The transparency duties have applied since August 2026, with a grace period for marking AI-generated content that ended on December 2, 2026.
+- In the US there's no federal AI statute. Texas, California and Illinois have had AI laws in effect since January 1, 2026. Colorado's replacement law, New York's frontier-model law and California's rules on automated decisions start on January 1, 2027. Colorado's is being challenged in court, and the attorney general has agreed to hold enforcement until there's a ruling.
 
 Which of these reach you depends on what the product does and where the people affected by it are. This is the memo I'd ask counsel for in [Module 6](../06-legal/guide.md), refreshed twice a year.
 

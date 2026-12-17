@@ -59,7 +59,7 @@ Quotes aren't in yet, so every line is [unknown: the CTO, from vendor quotes]. T
 
 ## What we tell customers in the meantime
 
-- "We're in a SOC 2 audit with a Type 1 report due in March and a Type 2 report due in July. We can share our security questionnaire answers and a penetration test summary under NDA." [assumption]
+- "We're in a SOC 2 audit with a Type 1 report due in March and a Type 2 report due in July. We can share our security questionnaire answers under NDA now, and a penetration test summary once the test is done in May." [assumption]
 
 ## Open questions
 

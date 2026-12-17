@@ -8,7 +8,7 @@ This module covers how to hire, level and manage people while the company is sti
 |---|---|---|---|
 | Hiring | Founders run every search. One page per role. | Hiring managers own searches and a recruiting person runs the process | A recruiting team, with headcount planned twice a year |
 | Titles and levels | Consistent titles and no levels | A short ladder, kept private at first | IC and management tracks tied to comp ranges |
-| Feedback | Direct and continuous | A light review twice a year | Reviews with self, peer and manager input |
+| Feedback | Direct and continuous | Continuous under about 50, then a light review twice a year | Reviews with self, peer and manager input |
 | Managers | Founders manage everyone | First managers, with written guidelines | Expectations for managers written by level |
 | Tooling | Payroll and benefits, plus a shared candidate tracker | An HRIS and an ATS | Performance and comp tools when the cycle needs them |
 | Who owns it | A founder | The first people hire | A head of people |

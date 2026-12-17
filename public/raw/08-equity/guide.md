@@ -13,7 +13,7 @@ Equity is the part of pay a startup can be generous with, and it's also a system
 
 ## The cap table
 
-Carta is still the best tool for this, and it's the one your law firm and your investors already work in. There are newer ones (Cake Equity, EquityList and Capable, which is built around AI), and the market just changed, because Pulley, the main challenger, shut down in December 2026 and sent its customers to Carta. Whatever you pick, check that you can export the full record.
+Carta is still the best tool for this, and it's the one your law firm and your investors already work in. There are newer ones (Cake Equity, EquityList and Capable, which is built around AI), and the market just changed, because Pulley, the main challenger, shut down in December 2026 and pointed its customers to Carta. Whatever you pick, check that you can export the full record.
 
 The cap table has to match the legal documents. After every grant, exercise, departure and financing, someone reconciles it against the board consents and the signed agreements. Errors here are among the first things diligence finds, and they're slow to fix. Give it one owner, give the law firm access, and let every employee see their own grants in the tool.
 
@@ -38,7 +38,7 @@ The [option pool budget](option-pool-budget-template.md) keeps this on one page.
 
 Bands are the grant ranges for each level. Without them every offer is a negotiation, two people at the same level end up far apart, and the pool goes faster than planned.
 
-- Set a new-hire range and a refresh range for each level on your ladder ([Module 1](../01-people/guide.md)).
+- Set a new-hire range and a refresh range for each level on your ladder ([Module 1](../01-people/guide.md)). If you don't have levels yet, set them by role.
 - Write every grant the same way, in shares, with the percent of the company and the value at the last round next to it.
 - Name who approves a grant outside the band. That's usually the CEO, and the board for executives.
 - Review the bands after each financing, because the same percentage is worth more.

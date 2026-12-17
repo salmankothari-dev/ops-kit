@@ -10,7 +10,7 @@ If your shell can reach the web, download https://ops-for-ai-founders.vercel.app
 
 License: copyright (c) 2026 Salman Kothari. A founder, and an agent working for them, may copy, run and adapt any file here for their own company. The kit may not be republished or resold. The terms are at https://ops-for-ai-founders.vercel.app/raw/LICENSE.md.
 
-- Version 0.4, updated 2026-12-16
+- Version 0.4.1, updated 2026-12-16
 - The whole kit as one file: https://ops-for-ai-founders.vercel.app/llms-full.txt
 - The repo as a zip: https://ops-for-ai-founders.vercel.app/kit.zip
 - The manifest: https://ops-for-ai-founders.vercel.app/kit.json
@@ -69,7 +69,7 @@ If the request doesn't fit a row, read the guide for the closest module and say 
 
 ## Rules
 
-- Keep what you learn about the company in `work/company.md`, one fact per line, tagged with where it came from. The tags are `[founder]` for what they told you, `[internal]` for what you read in the company's own docs, `[export]` for numbers pulled from payroll, billing or the accounting system, `[public]` for the web, `[computed]` for what you calculated (show the calculation) and `[assumption]` for what you assumed.
+- Keep what you learn about the company in `work/company.md`, one fact per line, tagged with where it came from. The tags are `[founder]` for what they told you, `[internal]` for what you read in the company's own docs, `[export]` for numbers pulled from a system (payroll, billing, accounting or the cap table tool), `[public]` for the web, `[computed]` for what you calculated (show the calculation) and `[assumption]` for what you assumed.
 - Never invent facts about the company, its people, their pay, its vendors or its contracts. Where you don't know, write `[unknown: who would know]`. If nobody in that role exists yet, say so in the tag, for example `[unknown: an employment lawyer, once there is one]`. Write the tags exactly as shown, and put a calculation next to `[computed]`, outside the brackets.
 - Ask at most five questions in one message, and only ones whose answers would change what you write. Each numbered question is one topic the founder can answer in a sentence or two, and two closely related asks can share a question. One round is the limit for a run. After it, mark what's missing as `[unknown: who would know]`.
 - Before you recommend a hire, say what a tool, an agent or an outside specialist could do first.
@@ -168,11 +168,11 @@ Use this skill when `work/company.md` doesn't exist yet, or when the founder bri
 
 1. Read `AGENTS.md`, then the table under "Start with your size" in `README.md`.
 2. Read everything the founder gave you and note each fact with a source tag. Note today's date too, because the 90-day lists and the two-week rule depend on it. Don't write any file yet.
-3. Find the request in the table in `AGENTS.md` and pick the skill in that row. If it fits two rows, pick the one with a date or a deal attached and list the other as next.
+3. Find the request in the table in `AGENTS.md` and pick the skill in that row. If the founder named several things, each one gets its draft. If a single ask fits two rows, pick the one with a date or a deal attached and list the other as next.
 4. Read that skill and the guide it names. Work out which of its inputs you don't have.
 5. Ask your questions in one message, five at most. If you don't know the headcount, ask it first, because it decides the size. If the founder says "just go", skip the questions.
-6. Write `work/company.md`: what the company sells in a sentence, headcount and where people are, who runs payroll, the books and legal, the systems in use, and what the founder asked for. Tag every fact, and mark what's missing `[unknown: who would know]`. Say the size (early, growing or scaling) on the line under the title. Count employees for the size, and list full-time contractors separately.
-7. Run the skill. Stop after the draft the founder asked for, unless their answers show something starting or due inside two weeks, in which case write that draft too.
+6. Write `work/company.md`: what the company sells in a sentence, headcount and where people are, who runs payroll, the books and legal, the systems in use, and what the founder asked for. Tag every fact, and mark what's missing `[unknown: who would know]`. Say the size (early, growing or scaling) on the line under the title. Count founders and employees for the size, and list contractors separately.
+7. Run the skill. Stop after the drafts the founder asked for, unless their answers show something starting or due inside 30 days, in which case write that draft too.
 8. Run `python3 tools/check_work.py` and fix what it reports. Trim a long draft once and then leave it.
 9. Write `work/README.md`: what you wrote, the assumptions to confirm, the open questions grouped by who can answer them, and the one or two drafts you'd do next.
 
@@ -210,7 +210,7 @@ On the GTM side the stage is about product-market fit. Here it's mostly about he
 
 | | Early | Growing | Scaling |
 |---|---|---|---|
-| Roughly | Under 20 people | 20 to 75 | Past 75 |
+| Roughly, counting founders and employees | Under 20 people | 20 to 75 | Past 75 |
 | Who runs ops | The founders, with outside help | A first people, finance or ops hire | Functions with leaders |
 | What to write down | Titles, an offer process, where the money is | A short ladder, a monthly close, a contract playbook | Reviews, planning cycles, a systems roadmap |
 | What can wait | Almost everything else | A CFO, a GC, a data team | Not much |
@@ -244,7 +244,7 @@ Read [what's different about ops at an AI company](PRINCIPLES.md) first if you'd
 
 ---
 
-v0.4 draft, December 2026.
+v0.4.1 draft, December 2026.
 
 
 ==============================================================================
@@ -258,7 +258,7 @@ Most ops advice was written for companies that added a person for every function
 
 ### Small is the plan
 
-AI-native companies are staying smaller for longer, and you can see it in where the headcount goes. Emergence Capital found they put 11 points more of their headcount into engineering than the wider tech market, and less into sales, support and finance. The same report found that AI companies still produce less revenue per employee than their peers at every size, because most of them adopted the tools without redesigning the company around them. So I'd treat a small ops team as something you design for. The tools won't deliver it on their own. The links are in [sources](SOURCES.md#systems-and-how-ai-native-companies-run).
+AI-native companies are staying smaller for longer, and you can see it in where the headcount goes. Emergence Capital reports that they put 11 points more of their headcount into engineering than the wider tech market, and less into sales, support and finance. The same report found that AI companies still produce less revenue per employee than their peers at every size, because most of them adopted the tools without redesigning the company around them. So I'd treat a small ops team as something you design for. The tools won't deliver it on their own. The links are in [sources](SOURCES.md#systems-and-how-ai-native-companies-run).
 
 ### Give the undifferentiated work to tools and agents
 
@@ -278,7 +278,7 @@ After people, compute is usually the biggest cost, and it moves with usage. Fina
 
 ### Write the smallest version early
 
-A list of titles, a ladder with a handful of levels, a one-page close checklist, a contract playbook. Index Ventures' advice is to hold off on big-company process while you're under about 50 people, and I agree with that. A one-page version of each of these is a different thing, and it saves you from retrofitting structure later.
+A list of titles, a short ladder once you're past 30 people, a one-page close checklist, a contract playbook. Index Ventures' advice is to hold off on big-company process while you're under about 50 people, and I agree with that. A one-page version of each of these is a different thing, and it saves you from retrofitting structure later.
 
 ### The office is back
 
@@ -300,7 +300,7 @@ This module covers how to hire, level and manage people while the company is sti
 |---|---|---|---|
 | Hiring | Founders run every search. One page per role. | Hiring managers own searches and a recruiting person runs the process | A recruiting team, with headcount planned twice a year |
 | Titles and levels | Consistent titles and no levels | A short ladder, kept private at first | IC and management tracks tied to comp ranges |
-| Feedback | Direct and continuous | A light review twice a year | Reviews with self, peer and manager input |
+| Feedback | Direct and continuous | Continuous under about 50, then a light review twice a year | Reviews with self, peer and manager input |
 | Managers | Founders manage everyone | First managers, with written guidelines | Expectations for managers written by level |
 | Tooling | Payroll and benefits, plus a shared candidate tracker | An HRIS and an ATS | Performance and comp tools when the cycle needs them |
 | Who owns it | A founder | The first people hire | A head of people |
@@ -1094,7 +1094,7 @@ Ramp is a good public example of the end state. Its finance team uses agents for
 ## Security and compliance
 
 - SSO and multi-factor authentication on everything from the first hire.
-- Device management on every laptop.
+- Device management on every laptop once you're past 20 people, or earlier if a customer's security review asks for it.
 - Access removed the same day someone leaves, starting with the identity provider.
 - A vendor check before any new AI tool is approved, covering whether the vendor trains on your data, how long it keeps it and where it's processed.
 - SOC 2 when enterprise buyers start asking, which for most companies selling to businesses is early. A compliance automation tool shortens the work a lot, and [security certifications](../07-compliance/security-certifications.md) covers how to run it.
@@ -1607,9 +1607,10 @@ For a long time a software company could mostly leave sales tax alone, because i
 
 ## What changed
 
-- California starts taxing prewritten software, including SaaS, on January 1, 2027 under SB 122, which was signed in June 2026. If you're based in California you already have a presence there, so it applies to your California customers from that date. Sellers outside the state come in once they pass $500,000 of California sales.
+- California starts taxing prewritten software, including SaaS, on January 1, 2027 under SB 122, which was signed in June 2026. If you're based in California you already have a presence there, so if your product is taxable you'd be collecting from your California customers from that date. Sellers outside the state come in once they pass $500,000 of California sales.
 - Roughly half the states tax SaaS in some form. The counts I've seen run from 22 to 26 states plus DC, depending on how you count the ones that tax it partly, and a few cities (Chicago and Denver) tax it on their own.
-- Whether an AI product is taxable software, a service or something else isn't settled in a lot of states. California's law has an exemption for digital products that represent a service, and how that applies to AI products is one of the open questions. I'd get your product classified in writing by a sales tax advisor and not guess.
+- California's law has three details worth knowing before you talk to an advisor. The exemption for services only covers work that is mainly human effort, so it doesn't reach access to SaaS. Infrastructure where the customer runs its own software on your platform is left out of the tax. And once one buyer spends more than $5 million a year with one seller, the buyer pays the tax to the state directly.
+- Whether an AI product is taxable software, a service or something else isn't settled in a lot of states. I'd get your product classified in writing by a sales tax advisor and not guess.
 
 ## When a state can make you collect
 
@@ -1782,8 +1783,8 @@ I'd publish a short trust page that says what you're certified for, who your sub
 
 Regulation aimed at AI is separate from security certification, and buyers have started asking about both in the same questionnaire. This is where things stood in December 2026.
 
-- In the EU, the AI Act's obligations for general-purpose models have applied since August 2025. The high-risk obligations were pushed back to December 2, 2027 for stand-alone systems and August 2, 2028 for AI inside regulated products. The transparency duties weren't pushed back.
-- In the US there's no federal AI statute. Texas, California and Illinois have had AI laws in effect since January 1, 2026. Colorado's replacement law, New York's frontier-model law and California's rules on automated decisions start on January 1, 2027.
+- In the EU, the AI Act's obligations for general-purpose models have applied since August 2025. The high-risk obligations were pushed back to December 2, 2027 for stand-alone systems and August 2, 2028 for AI inside regulated products. The transparency duties have applied since August 2026, with a grace period for marking AI-generated content that ended on December 2, 2026.
+- In the US there's no federal AI statute. Texas, California and Illinois have had AI laws in effect since January 1, 2026. Colorado's replacement law, New York's frontier-model law and California's rules on automated decisions start on January 1, 2027. Colorado's is being challenged in court, and the attorney general has agreed to hold enforcement until there's a ruling.
 
 Which of these reach you depends on what the product does and where the people affected by it are. This is the memo I'd ask counsel for in [Module 6](../06-legal/guide.md), refreshed twice a year.
 
@@ -1856,6 +1857,7 @@ Diligence asks for most of this list at once. These are the items I'd check a qu
 - Everyone who has written code or content for the company has signed an invention assignment, including contractors abroad ([Module 6](../06-legal/guide.md)).
 - Each person is employed the right way for where they work, with the state registrations to match ([hiring across states](hiring-across-states.md), [hiring across countries](hiring-across-countries.md)).
 - The security report, the penetration test and the privacy documents are current.
+- The cap table matches the signed documents, and there's one data room with the charter, the cap table, IP assignments and every signed contract ([Module 6](../06-legal/guide.md), [Module 8](../08-equity/guide.md)).
 
 ## How I'd run it
 
@@ -2141,7 +2143,7 @@ Equity is the part of pay a startup can be generous with, and it's also a system
 
 ## The cap table
 
-Carta is still the best tool for this, and it's the one your law firm and your investors already work in. There are newer ones (Cake Equity, EquityList and Capable, which is built around AI), and the market just changed, because Pulley, the main challenger, shut down in December 2026 and sent its customers to Carta. Whatever you pick, check that you can export the full record.
+Carta is still the best tool for this, and it's the one your law firm and your investors already work in. There are newer ones (Cake Equity, EquityList and Capable, which is built around AI), and the market just changed, because Pulley, the main challenger, shut down in December 2026 and pointed its customers to Carta. Whatever you pick, check that you can export the full record.
 
 The cap table has to match the legal documents. After every grant, exercise, departure and financing, someone reconciles it against the board consents and the signed agreements. Errors here are among the first things diligence finds, and they're slow to fix. Give it one owner, give the law firm access, and let every employee see their own grants in the tool.
 
@@ -2166,7 +2168,7 @@ The [option pool budget](option-pool-budget-template.md) keeps this on one page.
 
 Bands are the grant ranges for each level. Without them every offer is a negotiation, two people at the same level end up far apart, and the pool goes faster than planned.
 
-- Set a new-hire range and a refresh range for each level on your ladder ([Module 1](../01-people/guide.md)).
+- Set a new-hire range and a refresh range for each level on your ladder ([Module 1](../01-people/guide.md)). If you don't have levels yet, set them by role.
 - Write every grant the same way, in shares, with the percent of the company and the value at the last round next to it.
 - Name who approves a grant outside the band. That's usually the CEO, and the board for executives.
 - Review the bands after each financing, because the same percentage is worth more.
@@ -2202,7 +2204,7 @@ URL: https://ops-for-ai-founders.vercel.app/raw/08-equity/409a.md
 
 ## What it is
 
-A 409A valuation is an independent appraisal of what one share of common stock is worth. It sets the lowest strike price you can put on an option. When a qualified independent firm does it, the IRS presumes the number is reasonable (the safe harbor), and it holds for up to 12 months or until something material changes, whichever comes first.
+A 409A valuation is an independent appraisal of what one share of common stock is worth. It sets the lowest strike price you can put on an option. When a qualified independent firm does it, the IRS presumes the number is reasonable (the safe harbor), and it holds for up to 12 months from the valuation date or until something material changes, whichever comes first.
 
 It matters a lot for options. The strike price is what an employee pays to exercise, so a lower 409A makes every grant worth more to the person holding it, and an option priced below fair value creates a tax penalty that lands on the employee.
 
@@ -2440,7 +2442,7 @@ Use what the founder has already given you. Ask only for what's missing from thi
 2. Pick the document from the table above. `examples/growing/hiring-plan.md` shows a finished hiring plan.
 3. For each planned role, write what was tried before deciding to hire (for example an agent for scheduling and first replies, or a contractor for a defined project). If the founder didn't say, mark it unknown and make it a question for the hiring manager. This records what was tried. It isn't a reason to argue with a hire the founder has already decided on.
 4. Fill in the template. Candidate names, pay and equity ranges come from the founder or stay unknown. Write the one-page-per-role section for the first role only, and say the others follow the same page.
-5. If a role or an offer would put the first employee in a state or a country, write the new state checklist or the new country worksheet for it from the `compliance-calendar` skill, and list the compliance calendar as next. If the company has a full-time contractor abroad, list the new country worksheet as next.
+5. If a role or an offer would put the first employee in a state or a country, write the new state checklist or the new country worksheet for it from the `compliance-calendar` skill, and list the compliance calendar as next. If the company has a contractor abroad, full time or part time, list the new country worksheet as next.
 6. Lead with a recommendation the founder could act on this week, then the assumptions, then the document, then open questions with who could answer each.
 
 ## Output
@@ -2721,7 +2723,7 @@ Read `work/company.md` if it exists and use what's there before asking for anyth
 
 Write the compliance calendar, plus one document for each thing the founder named (a state, a country, sales tax or a certification). If they named nothing specific, add the one with the nearest date or a deal waiting on it. List the others you could write. If another skill sent you here for a single checklist or worksheet, write that one and list the calendar as next.
 
-| If the company has | Also write | Read | Fill in |
+| Relevant when the company has | The document | Read | Fill in |
 |---|---|---|---|
 | Anything in this module | The compliance calendar | `07-compliance/ongoing-obligations.md` | `07-compliance/compliance-calendar-template.md` |
 | Customers in more than one state, or a question about sales tax | The sales tax tracker | `07-compliance/sales-tax.md` | `07-compliance/sales-tax-tracker-template.md` |
@@ -2765,7 +2767,7 @@ Use what the founder has already given you. Ask only for what's missing from thi
 - Don't give legal, tax or accounting conclusions. Say once that the accountant and counsel should confirm the draft.
 - Don't name advisors, auditors or providers beyond the examples in the guide, and don't quote their prices. The kit's own ranges can be repeated with the date they were checked.
 - If you can reach the web, you may add a state's or a country's specifics from its own government site or from the founder's provider, with the link and today's date. Don't add them from memory.
-- If the founder mentions a financing or diligence, use "Before a financing" in `07-compliance/ongoing-obligations.md` and say which of those items are open.
+- If the founder mentions a financing or diligence, use "Before a financing" in `07-compliance/ongoing-obligations.md` and say which of those items are open. If the 409A is within 90 days of expiring or offers are about to go out, list the `equity-plan` skill's 409A checklist as next.
 
 
 ==============================================================================
@@ -3059,27 +3061,27 @@ December 14, 2026 · Built from a conversation with the CEO
 
 ## Recommendation
 
-Call a sales tax advisor this week. You're based in California, California starts taxing SaaS on January 1, 2027, and you aren't collecting anywhere or recording where customers use the product. The second call is to an employer of record about the engineer in Poland, who has worked full time for 14 months as a contractor. The third is to pick an owner for SOC 2, because two prospects have asked and the first report takes months. All three would come up in Series B diligence.
+Call a sales tax advisor this week. You've had people in New York, Texas and Washington for a while, a person in a state is enough to create an obligation there if it taxes what you sell, and you've never collected anywhere, so the advisor's first job is those three states and any back period. California comes next, because you're based there and it starts taxing SaaS on January 1, 2027. The second call is to an employer of record about the engineer in Poland, who has worked full time for 14 months as a contractor. The third is to pick an owner for SOC 2, because two prospects have asked and the first report takes months. All three would come up in Series B diligence.
 
-Assumptions: the dates in the table come from the kit, which was checked in December 2026, and your accountant and counsel should confirm them for Brindlemoor [assumption]. I've assumed the PEO handles state registrations in all five states [assumption].
+Assumptions: the dates in the table come from the kit, which was checked in December 2026, and your accountant and counsel should confirm them for Brindlemoor [assumption]. I've assumed the PEO handles state registrations in all five states [assumption]. The owners in the table are my proposal until the CEO names one person for the calendar [assumption].
 
 ## The calendar
 
 | Obligation | Due | Owner here | Who does the work | Last done |
 |---|---|---|---|---|
-| Delaware annual report and franchise tax | March 1, 2027 | [unknown: the CEO] | Law firm | [unknown: the law firm] |
-| Annual reports in California and the other states where you're registered | [unknown: the accounting firm] | [unknown: the CEO] | Accounting firm | [unknown: the accounting firm] |
-| Federal and state income tax returns | [unknown: the accounting firm] | [unknown: the CEO] | Accounting firm | [unknown: the accounting firm] |
-| Sales tax returns | Not registered anywhere yet | [unknown: the CEO] | A sales tax advisor, then a tool | Never |
-| 1099s and W-2s | January 2027 | [unknown: the CEO] | PEO and accounting firm | [unknown: the accounting firm] |
-| 409A valuation | March 2027, 12 months after the last one | [unknown: the CEO] | Valuation firm | March 2026 [founder] |
-| Payroll tax filings in five states | Quarterly | [unknown: the CEO] | PEO | [unknown: the PEO] |
-| Benefits enrollment and plan filings | [unknown: the PEO] | [unknown: the CEO] | PEO | [unknown: the PEO] |
-| Insurance renewals | [unknown: the broker] | [unknown: the CEO] | Broker | [unknown: the broker] |
-| SOC 2 audit | Not started | [unknown: the CTO] | A compliance platform and an auditor | Never |
-| Penetration test | Not started | [unknown: the CTO] | A testing firm | Never |
-| Privacy policy and sub-processor list review | [unknown: the law firm] | [unknown: the CEO] | Law firm | [unknown: the law firm] |
-| Memo on which AI rules apply | Twice a year | [unknown: the CEO] | Law firm | Never |
+| Delaware annual report and franchise tax | March 1, 2027 | CEO (proposed) | Law firm | [unknown: the law firm] |
+| Annual reports in California and the other states where you're registered | [unknown: the accounting firm] | CEO (proposed) | Accounting firm | [unknown: the accounting firm] |
+| Federal and state income tax returns | [unknown: the accounting firm] | CEO (proposed) | Accounting firm | [unknown: the accounting firm] |
+| Sales tax returns | Not registered anywhere yet | CEO (proposed) | A sales tax advisor, then a tool | Never |
+| 1099s and W-2s | January 2027 | CEO (proposed) | PEO and accounting firm | [unknown: the accounting firm] |
+| 409A valuation | March 2027, 12 months after the last one | CEO (proposed) | Valuation firm | March 2026 [founder] |
+| Payroll tax filings in five states | Quarterly | CEO (proposed) | PEO | [unknown: the PEO] |
+| Benefits enrollment and plan filings | [unknown: the PEO] | CEO (proposed) | PEO | [unknown: the PEO] |
+| Insurance renewals | [unknown: the broker] | CEO (proposed) | Broker | [unknown: the broker] |
+| SOC 2 audit | Not started | CTO (proposed) | A compliance platform and an auditor | Never |
+| Penetration test | Not started | CTO (proposed) | A testing firm | Never |
+| Privacy policy and sub-processor list review | [unknown: the law firm] | CEO (proposed) | Law firm | [unknown: the law firm] |
+| Memo on which AI rules apply | Twice a year | CEO (proposed) | Law firm | Never |
 
 I left out estimated tax payments, the R&D credit study, option exercise forms, board minutes and the smaller people filings until the accounting firm, the law firm and the PEO say whether and when each applies. The template also has columns for whether a line applies and where the proof is filed, and a section for what changed since the last review. Those belong in the live calendar once it has an owner.
 
@@ -3173,7 +3175,7 @@ Quotes aren't in yet, so every line is [unknown: the CTO, from vendor quotes]. T
 
 ## What we tell customers in the meantime
 
-- "We're in a SOC 2 audit with a Type 1 report due in March and a Type 2 report due in July. We can share our security questionnaire answers and a penetration test summary under NDA." [assumption]
+- "We're in a SOC 2 audit with a Type 1 report due in March and a Type 2 report due in July. We can share our security questionnaire answers under NDA now, and a penetration test summary once the test is done in May." [assumption]
 
 ## Open questions
 
@@ -3259,6 +3261,7 @@ Thresholds, dates and prices here were checked on December 16, 2026. They change
 - [Drata](https://drata.com/learn/soc-2/cost) and [Probo](https://www.probo.com/blog/2025-03-04-what-is-soc2-cost) on what SOC 2 costs a small company. The range on the page comes from their published numbers, and the timeline from [ComplyJet](https://www.complyjet.com/blog/soc-2-for-startups).
 - [Vanta](https://www.vanta.com/collection/iso-42001/who-needs-iso-42001) on ISO 42001 being voluntary and when buyers ask for it.
 - [Gibson Dunn](https://www.gibsondunn.com/eu-ai-act-omnibus-agreement-postponed-high-risk-deadlines-and-other-key-changes/) and the [AI Act Explorer](https://artificialintelligenceact.eu/ai-act-explorer/digital-omnibus/) on the EU's Digital Omnibus and the new dates for high-risk obligations.
+- [Chambers](https://chambers.com/practice-guides/guides/artificial-intelligence-2026/usa-colorado/trends-and-developments) on the court challenge to Colorado's law and the hold on enforcement.
 - Two trackers of US state AI laws, from [Arckadl](https://www.arckadl.com/insights/us-state-ai-laws-2026/) and [Dotwork](https://dotwork.com/ai-governance/us-state-laws), for what's in effect and what starts in 2027.
 - The [Delaware Division of Corporations](https://corp.delaware.gov/paytaxes/) and [DLA Piper](https://www.dlapiper.com/insights/publications/accelerate/formation/delaware-franchise-tax) on the March 1 filing and the two ways to calculate the franchise tax.
 - [FinCEN](https://fincen.gov/boi) on US-formed companies being exempt from beneficial ownership reporting.
@@ -3271,14 +3274,14 @@ Figures here were checked on December 16, 2026.
 - Carta's [founder's guide to the 409A](https://carta.com/learn/startups/equity-management/409a-valuation) for what the valuation is, the safe harbor, how long it holds and what a standalone one costs.
 - a16z's [16 things to know about the 409A valuation](https://a16z.com/16-things-to-know-about-the-409a-valuation/) for why to use an independent firm and why the auditor gets involved later.
 - [Eqvista](https://eqvista.com/409a-valuation-gap-industry-stage/) for the gap between common and preferred prices in its own valuation data. It's one provider's sample, so read it as an illustration.
-- Carta on [sizing an option pool](https://carta.com/learn/startups/equity-management/option-pool/) from the hiring plan, and its pool medians by stage as reported by [Equidam](https://www.equidam.com/option-pool-size/).
+- Carta on [sizing an option pool](https://carta.com/learn/startups/equity-management/option-pool/) from the hiring plan and on the roughly 20 months between a seed round and a Series A, and its pool medians by stage as reported by [Equidam](https://www.equidam.com/option-pool-size/).
 - Peter Walker at Carta on [pushing back on a 20% pool](https://carta.com/data/linkedin-seed-option-pool-push-back-20-percent/) at seed.
 - [BPM](https://www.bpm.com/insights/pulley-is-shutting-down/) on Pulley shutting down on December 8, 2026 and the migration to Carta.
 
 ## Where I land differently
 
 - On data, dbt's guide says to do the least you can get away with early and that a warehouse is too soon at 10 to 20 people. I'd hold back on analysis the same way, and I'd still capture and store everything from the start.
-- On the option pool, Carta's data says most seed pools sit at 10 to 12% and that founders should push back when an investor asks for 20%. I'd size it from the hiring plan and still err generous, because running out between rounds costs more than the extra dilution.
+- On the option pool, Carta's Peter Walker argues that 10 to 12% is enough at seed and that founders should push back when an investor asks for 20%. I'd size it from the hiring plan and still err generous, because running out between rounds costs more than the extra dilution.
 - On levels, a lot of seed and Series A companies publish a full ladder early. I'd keep it short and private until it's working.
 - On the first finance hire, the published advice splits between a controller and a strategic finance person. I'd choose based on whether the problem is trusting the numbers or using them.
 
@@ -3326,7 +3329,6 @@ VOICE = [
     ("—", "em dash"),
     ("self-serve", "say self-service"),
     ("game-chang", "hype"),
-    ("best-in-class", "hype"),
     ("not just", "contrast line"),
     ("it's not about", "contrast line"),
     ("here's the thing", "throat-clearing"),

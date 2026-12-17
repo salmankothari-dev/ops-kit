@@ -14,7 +14,7 @@ On the GTM side the stage is about product-market fit. Here it's mostly about he
 
 | | Early | Growing | Scaling |
 |---|---|---|---|
-| Roughly | Under 20 people | 20 to 75 | Past 75 |
+| Roughly, counting founders and employees | Under 20 people | 20 to 75 | Past 75 |
 | Who runs ops | The founders, with outside help | A first people, finance or ops hire | Functions with leaders |
 | What to write down | Titles, an offer process, where the money is | A short ladder, a monthly close, a contract playbook | Reviews, planning cycles, a systems roadmap |
 | What can wait | Almost everything else | A CFO, a GC, a data team | Not much |
@@ -48,4 +48,4 @@ Read [what's different about ops at an AI company](PRINCIPLES.md) first if you'd
 
 ---
 
-v0.4 draft, December 2026.
+v0.4.1 draft, December 2026.

@@ -4,9 +4,10 @@ For a long time a software company could mostly leave sales tax alone, because i
 
 ## What changed
 
-- California starts taxing prewritten software, including SaaS, on January 1, 2027 under SB 122, which was signed in June 2026. If you're based in California you already have a presence there, so it applies to your California customers from that date. Sellers outside the state come in once they pass $500,000 of California sales.
+- California starts taxing prewritten software, including SaaS, on January 1, 2027 under SB 122, which was signed in June 2026. If you're based in California you already have a presence there, so if your product is taxable you'd be collecting from your California customers from that date. Sellers outside the state come in once they pass $500,000 of California sales.
 - Roughly half the states tax SaaS in some form. The counts I've seen run from 22 to 26 states plus DC, depending on how you count the ones that tax it partly, and a few cities (Chicago and Denver) tax it on their own.
-- Whether an AI product is taxable software, a service or something else isn't settled in a lot of states. California's law has an exemption for digital products that represent a service, and how that applies to AI products is one of the open questions. I'd get your product classified in writing by a sales tax advisor and not guess.
+- California's law has three details worth knowing before you talk to an advisor. The exemption for services only covers work that is mainly human effort, so it doesn't reach access to SaaS. Infrastructure where the customer runs its own software on your platform is left out of the tax. And once one buyer spends more than $5 million a year with one seller, the buyer pays the tax to the state directly.
+- Whether an AI product is taxable software, a service or something else isn't settled in a lot of states. I'd get your product classified in writing by a sales tax advisor and not guess.
 
 ## When a state can make you collect
 
