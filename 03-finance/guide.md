@@ -20,7 +20,7 @@ What I'd set up in the first month:
 - A payroll provider that also handles state registrations.
 - An outside bookkeeper who closes the books every month. Monthly matters, because quarterly books are too old to act on.
 - A chart of accounts that fits an AI company (more on that below).
-- A cap table tool, and a 409A valuation before you grant options.
+- A cap table tool, and a 409A valuation before you grant options ([Module 8](../08-equity/guide.md)).
 - A tax accountant who files the returns and claims the R&D credit.
 - One folder where every contract, invoice and receipt goes.
 
@@ -56,7 +56,7 @@ Where I land is that it depends on which problem you have. If you don't trust th
 
 You'll outgrow a small-business ledger when you have more than one entity, revenue recognition that takes a spreadsheet to explain, an audit coming, or a close that depends on one person's memory. That's when to move to an ERP.
 
-There's a newer group of AI-native ERPs (Rillet, Campfire and Light are the names that come up most) that automate a lot of the ledger and the close, and I'd look at them alongside NetSuite. Accel, where I work, is an investor in Campfire, so weigh that mention accordingly. They don't replace a planning tool, so you'll still need a model or a planning layer on top.
+There's a newer group of AI-native ERPs (Rillet, Campfire and Light are the names that come up most) that automate a lot of the ledger and the close, and I'd look at them alongside NetSuite. They don't replace a planning tool, so you'll still need a model or a planning layer on top.
 
 The rest of the stack at this stage is bill pay and spend management with approval rules, a planning tool, and procurement once the vendor count gets large. A lot of this work can be done by agents now. Ramp says its own finance team relies on agents for capital planning, variance analysis, board reporting and close work, with people signing off. I'd set it up the same way and have agents prepare while a person approves anything that moves money.
 

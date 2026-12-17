@@ -67,7 +67,7 @@ Before signing anything, I'd want a senior person who'll be based there and a re
 
 - Start in coworking or a managed office for the first year, and take a lease once the site has grown and you still believe the plan.
 - Give the site something to own. A whole function or a product area works better there than one person from each team.
-- Talk to finance and counsel before the first hire in a new state or country. A new state means payroll and tax registration, and a new country means an entity or an employer of record ([Module 3](../03-finance/guide.md), [Module 6](../06-legal/guide.md)).
+- Talk to finance and counsel before the first hire in a new state or country. A new state means payroll and tax registration, and a new country means an entity or an employer of record ([Module 7](../07-compliance/guide.md) has the checklist for each).
 - Keep the sites connected. Leaders travel between them, the whole company gets together a couple of times a year and every site uses the same tools.
 - Budget for the costs that surprise people, which are travel, a second set of everything and IT and security at each site.
 

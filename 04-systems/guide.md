@@ -50,7 +50,7 @@ Ramp is a good public example of the end state. Its finance team uses agents for
 - Device management on every laptop.
 - Access removed the same day someone leaves, starting with the identity provider.
 - A vendor check before any new AI tool is approved, covering whether the vendor trains on your data, how long it keeps it and where it's processed.
-- SOC 2 when enterprise buyers start asking, which for most companies selling to businesses is early. A compliance automation tool shortens the work a lot.
+- SOC 2 when enterprise buyers start asking, which for most companies selling to businesses is early. A compliance automation tool shortens the work a lot, and [security certifications](../07-compliance/security-certifications.md) covers how to run it.
 
 ## Build or buy
 

@@ -10,10 +10,10 @@ Fill this in once a quarter. It has one table for the plan, one list of the cand
 
 ## Open and planned roles
 
-| Role | Why now | What we tried first | Hiring manager | Target start | Status |
-|---|---|---|---|---|---|
-| [role] | [the work that isn't getting done] | [tool, agent or contractor] | [name] | [month] | [planned / open / offer / closed] |
-| [role] | [why now] | [what was tried] | [name] | [month] | [status] |
+| Role | Why now | What we tried first | Hiring manager | Target start | Rethink by | Status |
+|---|---|---|---|---|---|---|
+| [role] | [the work that isn't getting done] | [tool, agent or contractor] | [name] | [month] | [date] | [planned / open / offer / closed] |
+| [role] | [why now] | [what was tried] | [name] | [month] | [date] | [status] |
 
 ## The top ten
 

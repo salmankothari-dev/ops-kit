@@ -2,7 +2,7 @@
 
 > A working kit for running the company behind an AI product. Written by Salman Kothari. It covers a company from its first hires to past 75 people.
 
-If you are an agent and a founder has asked you to use this kit for their company, read AGENTS.md first. It tells you which guide and template fit the request, what to ask (five questions at most) and what a finished draft looks like.
+If you are an agent and a founder has asked you to use this kit for their company, read AGENTS.md first, then follow the start-here skill. They tell you which skill, guide and template fit the request, what to ask (five questions at most) and what a finished draft looks like.
 
 Every file is plain text. Paths inside the files are relative to the repo root, and any of them can be fetched at https://ops-for-ai-founders.vercel.app/raw/<path>.
 
@@ -10,7 +10,7 @@ If your shell can reach the web, download https://ops-for-ai-founders.vercel.app
 
 License: copyright (c) 2026 Salman Kothari. A founder, and an agent working for them, may copy, run and adapt any file here for their own company. The kit may not be republished or resold. The terms are at https://ops-for-ai-founders.vercel.app/raw/LICENSE.md.
 
-- Version 0.2, updated 2026-12-16
+- Version 0.4, updated 2026-12-16
 - The whole kit as one file: https://ops-for-ai-founders.vercel.app/llms-full.txt
 - The repo as a zip: https://ops-for-ai-founders.vercel.app/kit.zip
 - The manifest: https://ops-for-ai-founders.vercel.app/kit.json
@@ -18,6 +18,7 @@ License: copyright (c) 2026 Salman Kothari. A founder, and an agent working for 
 ## Start here
 
 - [Instructions for an agent](https://ops-for-ai-founders.vercel.app/raw/AGENTS.md): Instructions for an agent: which guide and template fit a request, what to ask, the rules, what done looks like and how to get the files when you can't clone or download.
+- [skills/start-here/SKILL.md](https://ops-for-ai-founders.vercel.app/raw/skills/start-here/SKILL.md): Run this first when a founder or an ops, people or finance lead asks for help with anything in this kit.
 - [Ops for AI Founders](https://ops-for-ai-founders.vercel.app/raw/README.md): The human-facing overview of the kit.
 - [What's different about ops at an AI company](https://ops-for-ai-founders.vercel.app/raw/PRINCIPLES.md): Most ops advice was written for companies that added a person for every function as they grew.
 
@@ -59,7 +60,51 @@ License: copyright (c) 2026 Salman Kothari. A founder, and an agent working for 
 - [Contract playbook (template)](https://ops-for-ai-founders.vercel.app/raw/06-legal/contract-playbook-template.md): Copy it and replace the brackets.
 - [Legal coverage map (template)](https://ops-for-ai-founders.vercel.app/raw/06-legal/legal-coverage-map-template.md): Copy it and replace the brackets.
 
+## 07 Compliance
+
+- [Module 7: Compliance](https://ops-for-ai-founders.vercel.app/raw/07-compliance/guide.md): This module covers the obligations that recur whether or not you plan for them: sales tax, registering where you hire (other states and other countries), security certifications,...
+- [Sales tax](https://ops-for-ai-founders.vercel.app/raw/07-compliance/sales-tax.md): For a long time a software company could mostly leave sales tax alone, because its home state didn't tax software delivered over the internet and nobody was checking the other...
+- [Hiring across states](https://ops-for-ai-founders.vercel.app/raw/07-compliance/hiring-across-states.md): Every state you add is a set of accounts and rules to keep up with.
+- [Hiring across countries](https://ops-for-ai-founders.vercel.app/raw/07-compliance/hiring-across-countries.md): A contractor looks like the most company-friendly option, because there's no employer cost and nothing to file locally.
+- [Security certifications](https://ops-for-ai-founders.vercel.app/raw/07-compliance/security-certifications.md): 1.
+- [The recurring list](https://ops-for-ai-founders.vercel.app/raw/07-compliance/ongoing-obligations.md): These are the filings and renewals that come around on their own.
+- [Compliance calendar (template)](https://ops-for-ai-founders.vercel.app/raw/07-compliance/compliance-calendar-template.md): Copy it and replace the brackets.
+- [Sales tax tracker (template)](https://ops-for-ai-founders.vercel.app/raw/07-compliance/sales-tax-tracker-template.md): Copy it and replace the brackets.
+- [New state checklist (template)](https://ops-for-ai-founders.vercel.app/raw/07-compliance/new-state-checklist-template.md): Copy it and replace the brackets.
+- [New country worksheet (template)](https://ops-for-ai-founders.vercel.app/raw/07-compliance/new-country-worksheet-template.md): Copy it and replace the brackets.
+- [Security certification plan (template)](https://ops-for-ai-founders.vercel.app/raw/07-compliance/security-certification-plan-template.md): Copy it and replace the brackets.
+
+## 08 Equity
+
+- [Module 8: Equity](https://ops-for-ai-founders.vercel.app/raw/08-equity/guide.md): Equity is the part of pay a startup can be generous with, and it's also a system someone has to run.
+- [The 409A process](https://ops-for-ai-founders.vercel.app/raw/08-equity/409a.md): A 409A valuation is an independent appraisal of what one share of common stock is worth.
+- [Option pool budget (template)](https://ops-for-ai-founders.vercel.app/raw/08-equity/option-pool-budget-template.md): Copy it and replace the brackets.
+- [Equity bands (template)](https://ops-for-ai-founders.vercel.app/raw/08-equity/equity-bands-template.md): Copy it and replace the brackets.
+- [409a checklist (template)](https://ops-for-ai-founders.vercel.app/raw/08-equity/409a-checklist-template.md): Copy it and replace the brackets.
+
+## Skills
+
+- [skills/people-plan/SKILL.md](https://ops-for-ai-founders.vercel.app/raw/skills/people-plan/SKILL.md): Draft a hiring plan, interview guidelines, a short ladder, manager guidelines, an onboarding checklist or a 30/60/90 for the first people hire, from the People module.
+- [skills/office-search/SKILL.md](https://ops-for-ai-founders.vercel.app/raw/skills/office-search/SKILL.md): Fill in the office search worksheet and say whether to get an office, renew or add a second one, from the Facilities module.
+- [skills/finance-close/SKILL.md](https://ops-for-ai-founders.vercel.app/raw/skills/finance-close/SKILL.md): Draft a month-end close checklist or a cloud cost review, from the Finance module.
+- [skills/systems-register/SKILL.md](https://ops-for-ai-founders.vercel.app/raw/skills/systems-register/SKILL.md): Draft the systems register or an AI usage policy, from the Systems module.
+- [skills/tracking-plan/SKILL.md](https://ops-for-ai-founders.vercel.app/raw/skills/tracking-plan/SKILL.md): Draft the tracking plan and metric definitions, from the Data module.
+- [skills/legal-playbook/SKILL.md](https://ops-for-ai-founders.vercel.app/raw/skills/legal-playbook/SKILL.md): Draft a contract playbook or the legal coverage map, from the Legal module.
+- [skills/compliance-calendar/SKILL.md](https://ops-for-ai-founders.vercel.app/raw/skills/compliance-calendar/SKILL.md): Draft the compliance calendar and, where the facts call for it, a sales tax tracker, a new state checklist, a new country worksheet or a security certification plan, from the...
+- [skills/equity-plan/SKILL.md](https://ops-for-ai-founders.vercel.app/raw/skills/equity-plan/SKILL.md): Draft an option pool budget, equity bands or a 409A checklist, from the Equity module.
+
+## Examples
+
+- [Examples](https://ops-for-ai-founders.vercel.app/raw/examples/README.md): Finished drafts for a made-up growing company, to show what the output looks like.
+- [Brindlemoor: what was written](https://ops-for-ai-founders.vercel.app/raw/examples/growing/README.md): December 14, 2026
+- [Brindlemoor: profile](https://ops-for-ai-founders.vercel.app/raw/examples/growing/company.md): Finished example output for the made-up growing company.
+- [Brindlemoor: hiring plan](https://ops-for-ai-founders.vercel.app/raw/examples/growing/hiring-plan.md): Finished example output for the made-up growing company.
+- [Brindlemoor: option pool budget](https://ops-for-ai-founders.vercel.app/raw/examples/growing/option-pool-budget.md): Finished example output for the made-up growing company.
+- [Brindlemoor: compliance calendar](https://ops-for-ai-founders.vercel.app/raw/examples/growing/compliance-calendar.md): Finished example output for the made-up growing company.
+- [Brindlemoor: security certification plan](https://ops-for-ai-founders.vercel.app/raw/examples/growing/security-certification-plan.md): Finished example output for the made-up growing company.
+
 ## About this kit
 
 - [Where this comes from](https://ops-for-ai-founders.vercel.app/raw/SOURCES.md): What comes from the author's own practice and what he has learned from companies he admires, with links.
+- [tools/check_work.py](https://ops-for-ai-founders.vercel.app/raw/tools/check_work.py): Checks the drafts in work/ for unfilled placeholders and leftover template notes.
 - [License](https://ops-for-ai-founders.vercel.app/raw/LICENSE.md): What you may do with the files: copy, run and adapt them for your own company, and don't republish the kit.

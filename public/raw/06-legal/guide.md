@@ -17,11 +17,11 @@ A checklist to go through with your corporate lawyer in the first few months.
 
 - The company is set up the way investors expect, and founder stock is issued with vesting. Ask about the 83(b) election right away, because the filing window is short.
 - Everyone who touches the product has signed an invention assignment and confidentiality agreement. That includes contractors and the founders themselves.
-- Offer letters, an option plan and a 409A valuation are in place before the first option grant.
+- Offer letters, an option plan and a 409A valuation are in place before the first option grant ([Module 8](../08-equity/guide.md)).
 - Board approvals are written down as they happen.
 - There's one data room, kept current, with the charter documents, cap table, IP assignments and every signed contract.
 - The website has terms and a privacy policy that match what the product does.
-- Contractors and employees are classified correctly, and you're registered in each state where people work.
+- Contractors and employees are classified correctly, and you're registered in each state where people work ([Module 7](../07-compliance/guide.md)).
 - You've asked about insurance. D&O usually comes with a priced round, and customers will start asking for cyber and errors and omissions coverage.
 - The company name is cleared and filed as a trademark.
 

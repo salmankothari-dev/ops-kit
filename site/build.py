@@ -77,7 +77,47 @@ SECTIONS = [
         "06-legal/contract-playbook-template.md",
         "06-legal/legal-coverage-map-template.md",
     ]),
-    ("About this kit", ["SOURCES.md", "AGENTS.md", "LICENSE.md"]),
+    ("07 Compliance", [
+        "07-compliance/guide.md",
+        "07-compliance/sales-tax.md",
+        "07-compliance/hiring-across-states.md",
+        "07-compliance/hiring-across-countries.md",
+        "07-compliance/security-certifications.md",
+        "07-compliance/ongoing-obligations.md",
+        "07-compliance/compliance-calendar-template.md",
+        "07-compliance/sales-tax-tracker-template.md",
+        "07-compliance/new-state-checklist-template.md",
+        "07-compliance/new-country-worksheet-template.md",
+        "07-compliance/security-certification-plan-template.md",
+    ]),
+    ("08 Equity", [
+        "08-equity/guide.md",
+        "08-equity/409a.md",
+        "08-equity/option-pool-budget-template.md",
+        "08-equity/equity-bands-template.md",
+        "08-equity/409a-checklist-template.md",
+    ]),
+    ("Skills", [
+        "skills/start-here/SKILL.md",
+        "skills/people-plan/SKILL.md",
+        "skills/office-search/SKILL.md",
+        "skills/finance-close/SKILL.md",
+        "skills/systems-register/SKILL.md",
+        "skills/tracking-plan/SKILL.md",
+        "skills/legal-playbook/SKILL.md",
+        "skills/compliance-calendar/SKILL.md",
+        "skills/equity-plan/SKILL.md",
+    ]),
+    ("Examples", [
+        "examples/README.md",
+        "examples/growing/README.md",
+        "examples/growing/company.md",
+        "examples/growing/hiring-plan.md",
+        "examples/growing/option-pool-budget.md",
+        "examples/growing/compliance-calendar.md",
+        "examples/growing/security-certification-plan.md",
+    ]),
+    ("About this kit", ["SOURCES.md", "AGENTS.md", "tools/check_work.py", "LICENSE.md"]),
 ]
 
 FIXED_SLUGS = {
@@ -99,6 +139,11 @@ FIXED_LABELS = {
     "04-systems/guide.md": "Guide",
     "05-data/guide.md": "Guide",
     "06-legal/guide.md": "Guide",
+    "07-compliance/guide.md": "Guide",
+    "08-equity/guide.md": "Guide",
+    "08-equity/409a.md": "The 409A process",
+    "examples/README.md": "About the examples",
+    "examples/growing/README.md": "Growing: index",
     "01-people/first-people-hire-30-60-90-template.md": "First people hire 30/60/90",
     "03-finance/month-end-close-checklist-template.md": "Month-end close checklist",
 }
@@ -123,6 +168,8 @@ LLMS_NOTES = {
     "README.md": "The human-facing overview of the kit.",
     "SOURCES.md": "What comes from the author's own practice and what he has learned from companies he admires, with links.",
     "LICENSE.md": "What you may do with the files: copy, run and adapt them for your own company, and don't republish the kit.",
+    "examples/README.md": "Finished drafts for a made-up growing company, to show what the output looks like.",
+    "tools/check_work.py": "Checks the drafts in work/ for unfilled placeholders and leftover template notes.",
 }
 TEXT_SUFFIXES = {".md", ".py", ".json"}
 
@@ -304,8 +351,14 @@ def module_grid(body, by_slug):
 def load_manifest():
     """Read kit.json and check that every file it names is in the repo. This kit has no skills or stages yet."""
     manifest = json.loads((ROOT / "kit.json").read_text(encoding="utf-8"))
-    named = [path for module in manifest["modules"] for path in [module["guide"], *module["templates"]]]
+    named = [path for module in manifest["modules"]
+             for path in [module["guide"], *module.get("pages", []), *module["templates"]]]
+    named += [skill["path"] for skill in manifest["skills"]] + [tool["path"] for tool in manifest["tools"]]
     missing = [path for path in named + [manifest["entry"], manifest["license"]] if not (ROOT / path).is_file()]
+    on_disk = {path.parent.name for path in (ROOT / "skills").glob("*/SKILL.md")}
+    listed = {skill["name"] for skill in manifest["skills"]}
+    if on_disk != listed:
+        sys.exit("skills/ and kit.json disagree about: " + ", ".join(sorted(on_disk ^ listed)))
     if missing:
         sys.exit("kit.json names files that are not in the repo: " + ", ".join(missing))
     return manifest
@@ -381,8 +434,8 @@ def write_agent_files(dist, manifest, sections, pages):
         f"> {summary} Written by {manifest['author']}. It covers a company from its first hires to past 75 people.",
         "",
         "If you are an agent and a founder has asked you to use this kit for their company, read AGENTS.md "
-        "first. It tells you which guide and template fit the request, what to ask (five questions at most) "
-        "and what a finished draft looks like.",
+        "first, then follow the start-here skill. They tell you which skill, guide and template fit the request, "
+        "what to ask (five questions at most) and what a finished draft looks like.",
         "",
         f"Every file is plain text. Paths inside the files are relative to the repo root, and any of them "
         f"can be fetched at {raw_base}<path>.",
@@ -413,7 +466,7 @@ def write_agent_files(dist, manifest, sections, pages):
             note = f"Finished example output for the made-up {stage} company."
         return f"- [{label}]({raw_base}{relative})" + (f": {note}" if note else "")
 
-    first = ["AGENTS.md", "README.md", "PRINCIPLES.md"]
+    first = ["AGENTS.md", "skills/start-here/SKILL.md", "README.md", "PRINCIPLES.md"]
     lines = intro + ["", "## Start here", ""] + [entry(relative) for relative in first]
     for label, group in sections:
         rest = [relative for relative in group if relative not in first]
@@ -606,7 +659,7 @@ def build(single_file, out):
     }
 
     data["search"] = []
-    skill_count = 0
+    skill_count = sync_skills()
 
     template = (SITE / "template.html").read_text(encoding="utf-8")
     template = template.replace("__KIT_NAME__", html.escape(manifest["name"]))
@@ -629,7 +682,7 @@ def build(single_file, out):
     if not single_file:
         raw_count, zip_count = write_agent_files(dist, manifest, sections, pages)
         extra = (f" Agent files: llms.txt, llms-full.txt, kit.json, AGENTS.md, {raw_count} files under raw/ "
-                 f"and kit.zip ({zip_count} files).")
+                 f"and kit.zip ({zip_count} files). {skill_count} skills mirrored to .claude/skills/.")
 
     words = sum(len(plain_text(page["html"]).split()) for page in pages.values())
     shape = "one file" if single_file else "index.html and content.json"

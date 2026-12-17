@@ -1,6 +1,6 @@
 {
   "name": "Ops for AI Founders",
-  "version": "0.2",
+  "version": "0.4",
   "updated": "2026-12-16",
   "author": "Salman Kothari",
   "license": "LICENSE.md",
@@ -82,6 +82,42 @@
         "06-legal/contract-playbook-template.md",
         "06-legal/legal-coverage-map-template.md"
       ]
+    },
+    {
+      "id": "7",
+      "title": "Compliance",
+      "question": "What do we have to keep up with on sales tax, hiring in other states and countries, and certifications?",
+      "folder": "07-compliance",
+      "guide": "07-compliance/guide.md",
+      "pages": [
+        "07-compliance/sales-tax.md",
+        "07-compliance/hiring-across-states.md",
+        "07-compliance/hiring-across-countries.md",
+        "07-compliance/security-certifications.md",
+        "07-compliance/ongoing-obligations.md"
+      ],
+      "templates": [
+        "07-compliance/compliance-calendar-template.md",
+        "07-compliance/new-country-worksheet-template.md",
+        "07-compliance/new-state-checklist-template.md",
+        "07-compliance/sales-tax-tracker-template.md",
+        "07-compliance/security-certification-plan-template.md"
+      ]
+    },
+    {
+      "id": "8",
+      "title": "Equity",
+      "question": "How big should the option pool be, what do we grant, and how does the 409A work?",
+      "folder": "08-equity",
+      "guide": "08-equity/guide.md",
+      "pages": [
+        "08-equity/409a.md"
+      ],
+      "templates": [
+        "08-equity/409a-checklist-template.md",
+        "08-equity/equity-bands-template.md",
+        "08-equity/option-pool-budget-template.md"
+      ]
     }
   ],
   "hosted": {
@@ -90,5 +126,63 @@
     "manifest": "https://ops-for-ai-founders.vercel.app/kit.json",
     "zip": "https://ops-for-ai-founders.vercel.app/kit.zip",
     "agents_md": "https://ops-for-ai-founders.vercel.app/AGENTS.md"
+  },
+  "check": "python3 tools/check_work.py",
+  "skills": [
+    {
+      "name": "start-here",
+      "path": "skills/start-here/SKILL.md",
+      "module": null
+    },
+    {
+      "name": "people-plan",
+      "path": "skills/people-plan/SKILL.md",
+      "module": "1"
+    },
+    {
+      "name": "office-search",
+      "path": "skills/office-search/SKILL.md",
+      "module": "2"
+    },
+    {
+      "name": "finance-close",
+      "path": "skills/finance-close/SKILL.md",
+      "module": "3"
+    },
+    {
+      "name": "systems-register",
+      "path": "skills/systems-register/SKILL.md",
+      "module": "4"
+    },
+    {
+      "name": "tracking-plan",
+      "path": "skills/tracking-plan/SKILL.md",
+      "module": "5"
+    },
+    {
+      "name": "legal-playbook",
+      "path": "skills/legal-playbook/SKILL.md",
+      "module": "6"
+    },
+    {
+      "name": "compliance-calendar",
+      "path": "skills/compliance-calendar/SKILL.md",
+      "module": "7"
+    },
+    {
+      "name": "equity-plan",
+      "path": "skills/equity-plan/SKILL.md",
+      "module": "8"
+    }
+  ],
+  "tools": [
+    {
+      "name": "check_work",
+      "path": "tools/check_work.py",
+      "run": "python3 tools/check_work.py"
+    }
+  ],
+  "examples": {
+    "growing": "examples/growing/"
   }
 }

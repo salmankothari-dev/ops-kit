@@ -67,13 +67,13 @@ On reviews, Index Ventures' advice is that under about 50 people you don't have 
 ## People practices
 
 - Onboarding gets a day-one checklist, a buddy who checks in for 15 minutes a day through the first two weeks, and one page that links to everything. The [onboarding checklist](onboarding-checklist-template.md) has all of it.
-- Write a one-page comp philosophy that says where you aim to pay against the market, how equity works and when pay gets reviewed. It's worth having before the second person asks.
+- Write a one-page comp philosophy that says where you aim to pay against the market, how equity works ([Module 8](../08-equity/guide.md)) and when pay gets reviewed. It's worth having before the second person asks.
 - Benefits, time off and expenses each need a short written answer. If you hire across borders, immigration tracking needs a named owner as well.
 - Use a standard offboarding list, so access is removed the same day someone leaves.
 
 ## Tooling
 
-Early on, a payroll and benefits provider and a shared tracker for candidates are enough. Around 20 people, add an HRIS and an ATS, and pick ones with good APIs so an agent can schedule, chase feedback and draft the weekly report. The usual comparisons are Gusto vs. Rippling for the HRIS and Greenhouse vs. Ashby for the ATS. Headcount reporting should come out of the HRIS without a spreadsheet in between.
+I generally like to use Rippling for as much of the HR stack as possible, and best-in-class tools for the other pieces. Early on, a payroll and benefits provider and a shared tracker for candidates are enough. Around 20 people, add an HRIS and an ATS, and pick ones with good APIs so an agent can schedule, chase feedback and draft the weekly report. For the HRIS the usual comparison is Gusto vs. Rippling, and I'd go with Rippling. For the ATS it's Greenhouse vs. Ashby. Headcount reporting should come out of the HRIS without a spreadsheet in between.
 
 ## The first people hire
 
